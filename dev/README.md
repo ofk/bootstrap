@@ -6,6 +6,7 @@
 
 - [保守手順](maintenance.md) と [レビュー手順](review-prompt.md)
 - [知識モデルと配布](design/knowledge-model.md)
+- [品質と開発運用](design/quality-and-operations.md)
 
 ## 設計判断
 
@@ -14,6 +15,7 @@
 - [0003 初期化の判断基準と手順を配布する](adr/0003-distribute-knowledge.md)
 - [0004 既存プロジェクトでは診断と合意範囲の改善を分ける](adr/0004-incremental-adoption.md)
 - [0005 重要な判断を ADR に残し、TDD と自律コミットで進める](adr/0005-development-workflow.md)
+- [0006 品質基準を維持して変更の影響範囲を検証する](adr/0006-quality-and-testing.md)
 
 ## 根拠と検証
 
