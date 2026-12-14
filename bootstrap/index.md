@@ -35,7 +35,9 @@
 
 - [認証](capabilities/authentication.md)
 - [Workspace・認可](capabilities/workspace.md)
+- [監査](capabilities/audit.md)
 - [Service Account](capabilities/service-accounts.md)
+- [制限](capabilities/limits.md)
 
 ## CLI（認証は連携時）
 
