@@ -25,6 +25,14 @@
 - [TS モノレポ](profiles/typescript-monorepo.md)
 - [Python SPA](profiles/python-spa.md)
 
+## CLI（認証は連携時）
+
+- [CLI](workloads/cli.md)
+
+## GUI・その他
+
+- [未定の用途](workloads/other.md)
+
 ## Go
 
 - [Go](languages/go/README.md)
