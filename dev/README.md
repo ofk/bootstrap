@@ -45,5 +45,6 @@
 - [標準・認証・秘密・ストレージ](research/protocols.md)
 - [TypeScript・生成器・SPA](research/typescript.md)
 - [Go・PostgreSQL・River](research/database.md)
+- [技術調査と再評価条件の一覧](research/compatibility.md)
 
 製品ごとの構成は利用先で再検証する。提供者が明示した好みと相談時の提案を区別し、採否の根拠を ADR と設計に記す。未確定の領域を無理に確定しない。
