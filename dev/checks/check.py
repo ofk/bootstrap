@@ -107,6 +107,14 @@ def documents(files: set[str]) -> None:
         edges.get(ENTRY, [])[:3] == ["bootstrap/procedure.md", "bootstrap/deliverables.md", INDEX],
         f"{ENTRY}: 手順・完了条件・索引の順に案内する",
     )
+    for source, link in [
+        (ENTRY, "existing.md"),
+        ("bootstrap/procedure.md", "existing.md"),
+    ]:
+        require(
+            f"bootstrap/{link}" in edges.get(source, []),
+            f"{source} から {link} への案内が必要",
+        )
     for name in sorted(files):
         if not name.startswith("bootstrap/"):
             continue

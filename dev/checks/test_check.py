@@ -112,6 +112,21 @@ class Checks(unittest.TestCase):
         doc.write_text(original + "\n[戻り](../bootstrap/index.md)\n")
         self.check_changes("../bootstrap/index.md")
 
+    def test_既存案件の診断への案内を欠かさない(self):
+        self.copy_docs()
+        for name, link in [
+            ("README.md", "existing.md"),
+            ("procedure.md", "existing.md"),
+        ]:
+            with self.subTest(name=name):
+                path = self.repo / "bootstrap" / name
+                original = path.read_text()
+                path.write_text(original.replace(f"({link})", "(index.md)"))
+                try:
+                    self.check_changes(f"bootstrap/{name} から {link} への案内が必要")
+                finally:
+                    path.write_text(original)
+
     def test_配布境界と探索漏れと構文(self):
         self.copy_docs()
         doc = self.repo / "bootstrap/README.md"
