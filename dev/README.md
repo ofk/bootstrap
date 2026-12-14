@@ -23,6 +23,7 @@
 - [0010 開発用ポートの割り当てと環境の分離](adr/0010-local-resources.md)
 - [0011 秘密情報と AI の実験環境を分離する](adr/0011-secrets-and-local-testing.md)
 - [0012 本番環境から逆算し Web では Go を第一候補にする](adr/0012-deployment-and-profiles.md)
+- [0013 Web と CLI の公開契約を OpenAPI で定義する](adr/0013-public-contracts.md)
 
 ## 根拠と検証
 

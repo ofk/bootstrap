@@ -1,5 +1,11 @@
 # 契約とローカル環境の確認（2026-12-14）
 
+## 標準と製品規約
+
+- [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457.html) は RFC 7807 を置換。code・params はこの製品群の拡張。英語の detail の解析に依存しない。GET/POST 限定、App-Version、health のパスと応答もローカル規約。
+- [429](https://www.rfc-editor.org/rfc/rfc6585.html#section-4) は一定時間内のリクエスト過多。[Retry-After](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3) は HTTP-date または秒数。処理がタイムアウトしたことだけで 429 にしない。
+- IETF で [Idempotency-Key -09](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/09/) と [RateLimit -12](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/12/) はいずれも Active Internet-Draft。前者は Structured Fields の String、後者は RateLimit-Policy、RateLimit 等。製品採用時に RFC 化・失効・版、値の構文、再試行条件と既存 API の差を再確認する。
+
 ## 認証と秘密
 
 [OIDC Core](https://openid.net/specs/openid-connect-core-1_0.html)、[ネイティブアプリ](https://www.rfc-editor.org/rfc/rfc8252)、[Device Grant](https://www.rfc-editor.org/rfc/rfc8628)、[OAuth Security BCP](https://www.rfc-editor.org/rfc/rfc9700.html) を基準に、ユーザー認証と API の受信先を区別する。[Dex の cross-client trust](https://dexidp.io/docs/configuration/custom-scopes-claims-clients/) は ID token の audience に関するもの。

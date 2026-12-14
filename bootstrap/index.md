@@ -25,6 +25,10 @@
 - [TS モノレポ](profiles/typescript-monorepo.md)
 - [Python SPA](profiles/python-spa.md)
 
+## Web/API/Worker
+
+- [HTTP API](contracts/http-api.md)
+
 ## CLI（認証は連携時）
 
 - [CLI](workloads/cli.md)

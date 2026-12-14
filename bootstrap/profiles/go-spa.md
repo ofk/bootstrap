@@ -1,6 +1,6 @@
 # Go + SPA（Web の標準）
 
-API は初期構成から Go + Huma + chi。Huma の型と操作定義から OpenAPI を再現可能に生成し、実装とともに契約を更新する。chi に業務 API、health、必要な認証 callback・metrics、SPA 配信をまとめ、経路ごとの middleware と 404・405 を統一する。
+API は初期構成から Go + Huma + chi。Huma の型と操作定義から [OpenAPI](../contracts/http-api.md) を再現可能に生成し、実装とともに契約を更新する。chi に業務 API、health、必要な認証 callback・metrics、SPA 配信をまとめ、経路ごとの middleware と 404・405 を統一する。
 
 PostgreSQL を使う場合は pgx + sqlc、さらに永続的な非同期処理が必要なら River が第一候補。SPA は React Router、OpenAPI の生成クライアント で接続。認証、Storage、DB は本番先に適応する。
 
