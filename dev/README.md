@@ -32,6 +32,7 @@
 - [0019 内部ジョブと公開状態を分け、削除と復元を設計する](adr/0019-jobs-and-data-lifecycle.md)
 - [0020 検索の要件と運用負担から検索基盤を選ぶ](adr/0020-search.md)
 - [0021 SPA のルートと UI 部品の管理方法を決める](adr/0021-spa-ui.md)
+- [0022 利用側の要件と厳格な型検査から OpenAPI 生成器を選ぶ](adr/0022-generated-clients.md)
 
 ## 根拠と検証
 

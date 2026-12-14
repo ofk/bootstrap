@@ -38,4 +38,6 @@ S3 二段階 upload は転送と業務 API を分ける。一時 bucket 24h life
 
 [React Router Framework Mode](../adr/0021-spa-ui.md)（ssr: false）を好みとして維持。レイアウト変更がファイル名や URL に波及しないよう、routes.ts の明示定義を優先する。shadcn preset は個人的な好み（Base UI / Nova / Neutral / Noto Sans / Tabler Icons / Small radius）で変更可能。プロトタイプでは配置を優先し取得ソースを手編集しない。画面が固まれば部品単位で自作管理への移行を検討できる。独自デザインより既存 layout。SmartHR の文言、Refactoring UI の border を使いすぎない思想の URL を利用先にも残す。TanStack Query/Form/Table は対応する用途で第一候補。Base UI の Dialog と Toast を使い、複数モーダルの状態、呼び出し、結果は overlay-kit にまとめる。
 
+[利用側の要件](../adr/0022-generated-clients.md) で生成器を選ぶ。型付き Query Key と通常取得・更新・無限取得の options、複数の異なる結果型を保つ Suspense の並行取得、TanStack Form の入力に使える Zod schema を同じ OpenAPI から得る。[実測結果](../research/typescript.md) から Kubb を第一候補とし、生成物も含めて型検査を行う。バックエンド・Web の型を直接共有しない。生成 schema ですべての業務 validation が共有できるわけではない。
+
 VERSION は製品ごとに一つ。未リリースは1.0.0固定。捨てられる試験データのための互換性維持は不要だが、保持対象を無断で破棄しない。SPA のリロードお願いを減らすのが主目的。互換な差異なら次の遷移で full navigation、非互換なら dialog。CLI は notice/失敗。SemVer だけでは実際の wire 互換性を保証できないのでリリース時の契約が必要。App-Version request/response 共通化、HMR と自動 build ID、ローリングデプロイ等は提案した補完事項。

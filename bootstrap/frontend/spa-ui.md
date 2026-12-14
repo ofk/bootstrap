@@ -21,4 +21,4 @@ shadcn/ui + Tailwind CSS。shadcn preset は Base UI / Nova / Neutral / Noto San
 - [React Router SPA Mode](https://reactrouter.com/how-to/spa)
 - [shadcn/ui](https://ui.shadcn.com/)
 
-詳細：UX、API/Query、Form/Table。
+詳細：UX、[API/Query](api-query.md)、Form/Table。
