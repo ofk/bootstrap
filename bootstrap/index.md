@@ -46,6 +46,7 @@
 - [RDB の移行](capabilities/migrations.md)
 - [PostgreSQL](capabilities/postgresql.md)
 - [Storage](capabilities/storage.md)
+- [検索](capabilities/search.md)
 - [復元](deployment/backup-restore.md)
 
 ## CLI（認証は連携時）
@@ -57,6 +58,10 @@
 ## GUI・その他
 
 - [未定の用途](workloads/other.md)
+
+## 追加機能
+
+- [課金・通知・リアルタイム等](capabilities/optional.md)
 
 ## Go
 

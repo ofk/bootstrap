@@ -24,3 +24,9 @@ DB・driver・runner・生成器・本番権限・データ量・ロールアウ
 - [Goose](https://github.com/pressly/goose) では SQL ファイルを embed.FS から適用できる。履歴の作成や修正には書き込み可能なファイルが必要。[golang-migrate](https://github.com/golang-migrate/migrate) も CLI と Go から利用できる。今回の比較は仕様まで。製品の SQL、実行ロール、複数 Pod による競合、途中失敗、依存側の移行順で再評価する。
 - [RLS](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) を有効にした共有テーブルに Workspace ごとに1行ずつ用意した。所有者とは別の NOSUPERUSER・NOBYPASSRLS ロールに SELECT・INSERT・UPDATE を付与。USING と WITH CHECK で対象行の所属を `NULLIF(current_setting('app.workspace', true), '')` と比較した。
 - PostgreSQL 18.6、TCP 無効の一時 DB で同じ接続を再利用した。未設定時は0行、[SET LOCAL](https://www.postgresql.org/docs/current/sql-set.html) で指定した Workspace の1行だけが見えた。他方への所属変更と他方への追加は権限エラー。COMMIT 後と ROLLBACK 後は再び0行。これは信頼する API が認可後に値を設定する例。接続者自身が任意の値を設定できる構成の認可は保証しない。実際の pool・Worker・直接接続の認証情報は未検証。
+
+## 検索
+
+[pg_trgm](https://www.postgresql.org/docs/current/pgtrgm.html) は [公式の追加モジュール](https://www.postgresql.org/docs/current/contrib.html)。上記の一時 DB で CREATE EXTENSION に成功し版は 1.6。マネージド環境の提供・権限や日本語の検索性能は未確認。抽出できる trigram が少ない語は索引の効果に注意する。
+
+[PGroonga の更新](https://pgroonga.github.io/upgrade/) では互換性により索引再構築を要する。外部拡張は配布イメージと復元先の確保も含めて比較する。[OpenSearch の kuromoji](https://docs.opensearch.org/latest/analyzers/language-analyzers/kuromoji/) も解析プラグインの提供を確認する。検索語やデータ分布、言語、更新頻度が変わったら品質・負荷・越境防止・再構築時間を実測する。今回は製品データでの比較はしていない。

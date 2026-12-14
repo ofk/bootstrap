@@ -30,6 +30,7 @@
 - [0017 PostgreSQL の型の所有境界と行の分離を決める](adr/0017-postgresql-and-isolation.md)
 - [0018 列の変更と削除から既存データを守る](adr/0018-migration-safety.md)
 - [0019 内部ジョブと公開状態を分け、削除と復元を設計する](adr/0019-jobs-and-data-lifecycle.md)
+- [0020 検索の要件と運用負担から検索基盤を選ぶ](adr/0020-search.md)
 
 ## 根拠と検証
 
