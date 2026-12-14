@@ -22,6 +22,10 @@
 
 - [プロファイル選定](profiles/selection.md)
 
+## Go
+
+- [Go](languages/go/README.md)
+
 ## 未掲載の技術
 
 - [言語・フレームワークへの適用](languages/other.md)
