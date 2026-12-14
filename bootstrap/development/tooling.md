@@ -16,7 +16,7 @@
 | secrets:edit / deploy                       | 必要時のみ、対象・権限を明示   |
 | docs:screenshots / docs:videos / docs:build | 必要時のみ                     |
 
-実際に意味のある task だけ定義。危険な db:reset はローカル限定と明示確認、本番 deploy は別承認。task の正確なコマンド、依存、exit code を検証する。非対話で失敗する操作を繰り返さず環境を調査する。
+実際に意味のある task だけ定義。並列時は [資源の割り当て](local-resources.md) を setup と起動・停止・検査で共有し、現在の環境と接続先を秘密抜きで確認できるようにする。危険な db:reset はローカル限定と明示確認、本番 deploy は別承認。task の正確なコマンド、依存、exit code を検証する。非対話で失敗する操作を繰り返さず環境を調査する。
 
 ## Formatter と Linter
 

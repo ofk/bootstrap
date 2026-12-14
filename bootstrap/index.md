@@ -14,3 +14,4 @@
 
 - [mise・hooks](development/tooling.md)
 - [worktree と統合](development/worktrees.md)
+- [ポートと資源の分離](development/local-resources.md)

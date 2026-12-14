@@ -20,6 +20,7 @@
 
 - 新規チェックアウトから documented setup が可能。採用バージョンが固定され、依存関係が再現できる。
 - テスト、型検査、lint（警告ゼロ）、fmt check、ビルド、コード生成が成功。生成物は再生成・整形して差分がない。必要な起動・停止、Health、SPA fallback 等を検証。
+- ローカルで待受や共有し得る資源がある場合、[予約範囲・作業ごとの分離](development/local-resources.md) と再起動、競合時の停止、他の作業への影響を確認する。
 - 品質ツールの設定は構文だけでなく、意図した違反を失敗させ、正しいコードを許容する。生成コード除外と framework override が狭く適切。Formatter の二度目に差分なし。
 - Git hook は staged change と依存の影響を正しく判定する。root/lock/契約変更や削除・リネーム、混在変更、docs のみ、部分 stage の扱いを確認。hook が勝手にユーザーの未 stage 差分を取り込まない。
 - 利用先の Git に配布入力を入れない。AGENTS、README、docs、ADR、タスク、生成設定を含む追跡対象で `.bootstrap/` へのパス・リンク・symlink と未追跡ファイルへの依存を調べる。入力のない別 checkout か一時コピーで setup、該当する gen、build、test、check と文書の探索を再確認する。利用者の入力を勝手に削除しない。
