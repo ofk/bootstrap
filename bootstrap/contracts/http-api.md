@@ -44,4 +44,4 @@ POST /api/v1/workspaces/{workspaceId}/projects/{projectId}/delete
 
 ## OpenAPI
 
-バックエンドが公開契約を定義し、openapi.json を再現可能に生成。言語間で共有するのはこの契約。stable operationId、schema、auth、error、pagination、status、必要な header を含め、Web/CLI の client・型・validation 等を生成する。生成コードは手編集しない。生成元、設定、wrapper を変更する。再生成＋整形の差分がないことを検証。実際の契約変更で利用側も検証する。公開 OpenAPI に内部管理・秘密情報を含めない。全 HTTP endpoint の台帳ではなく client の契約として扱う。詳しくは HTTP 運用。
+バックエンドが公開契約を定義し、openapi.json を再現可能に生成。言語間で共有するのはこの契約。stable operationId、schema、auth、error、pagination、status、必要な header を含め、Web/CLI の client・型・validation 等を生成する。生成コードは手編集しない。生成元、設定、wrapper を変更する。再生成＋整形の差分がないことを検証。実際の契約変更で利用側も検証する。公開 OpenAPI に内部管理・秘密情報を含めない。全 HTTP endpoint の台帳ではなく client の契約として扱う。詳しくは [HTTP 運用](http-runtime.md)。

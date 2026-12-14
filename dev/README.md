@@ -24,6 +24,7 @@
 - [0011 秘密情報と AI の実験環境を分離する](adr/0011-secrets-and-local-testing.md)
 - [0012 本番環境から逆算し Web では Go を第一候補にする](adr/0012-deployment-and-profiles.md)
 - [0013 Web と CLI の公開契約を OpenAPI で定義する](adr/0013-public-contracts.md)
+- [0014 Go の公開契約と HTTP ルーティングの責務を分ける](adr/0014-go-http-routing.md)
 
 ## 根拠と検証
 
@@ -32,5 +33,6 @@
 - [並列開発・ローカル資源・サービス撤収](research/operations.md)
 - [標準・認証・秘密・ストレージ](research/protocols.md)
 - [TypeScript・生成器・SPA](research/typescript.md)
+- [Go・PostgreSQL・River](research/database.md)
 
 製品ごとの構成は利用先で再検証する。提供者が明示した好みと相談時の提案を区別し、採否の根拠を ADR と設計に記す。未確定の領域を無理に確定しない。

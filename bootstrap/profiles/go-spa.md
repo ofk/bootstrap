@@ -1,6 +1,6 @@
 # Go + SPA（Web の標準）
 
-API は初期構成から Go + Huma + chi。Huma の型と操作定義から [OpenAPI](../contracts/http-api.md) を再現可能に生成し、実装とともに契約を更新する。chi に業務 API、health、必要な認証 callback・metrics、SPA 配信をまとめ、経路ごとの middleware と 404・405 を統一する。
+API は初期構成から Go + Huma + chi。Huma の型と操作定義から [OpenAPI](../contracts/http-api.md) を再現可能に生成し、実装とともに契約を更新する。chi に業務 API、health、必要な認証 callback・metrics、SPA 配信をまとめ、経路ごとの middleware と [404・405](../contracts/http-runtime.md) を統一する。
 
 PostgreSQL を使う場合は pgx + sqlc、さらに永続的な非同期処理が必要なら River が第一候補。SPA は React Router、OpenAPI の生成クライアント で接続。認証、Storage、DB は本番先に適応する。
 
@@ -8,4 +8,4 @@ PostgreSQL を使う場合は pgx + sqlc、さらに永続的な非同期処理�
 
 本番は SPA build を Go binary に `go:embed` して同一 origin から配信するのが原則。go:embed は親ディレクトリを参照できないため、module 配置を工夫するか build task で web/build/client を api 側の embed 対象へコピーする。生成先・除外・build 順を定義。開発は Vite dev server + /api proxy、Go は独立して起動し embed を不要にする。`mise run dev` で API・Vite と採用した DB、migration、Worker 等をまとめて扱う。
 
-`/api/` と `/api` は backend 所有。SPA fallback は API の 404 や静的 asset の 404 を HTML に変えない。CDN 分離はデプロイ先に適合するなら可。VERSION を埋め込み、App-Version ヘッダーを返す。参照：HTTP 運用、互換性、[Go 品質](../languages/go/README.md)。
+`/api/` と `/api` は backend 所有。SPA fallback は API の 404 や静的 asset の 404 を HTML に変えない。CDN 分離はデプロイ先に適合するなら可。VERSION を埋め込み、App-Version ヘッダーを返す。参照：[HTTP 運用](../contracts/http-runtime.md)、互換性、[Go 品質](../languages/go/README.md)。

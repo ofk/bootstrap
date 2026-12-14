@@ -28,6 +28,7 @@
 ## Web/API/Worker
 
 - [HTTP API](contracts/http-api.md)
+- [HTTP 運用](contracts/http-runtime.md)
 
 ## CLI（認証は連携時）
 
