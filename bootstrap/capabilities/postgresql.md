@@ -15,7 +15,7 @@ SQL の適用と履歴管理には別途 migration runner を選ぶ。Go では 
 - 原則 NOT NULL。NULL が意味を持つ場合のみ使用。意味のない空文字、ゼロ値、epoch で埋めない。DEFAULT は業務上意味があるもののみ。
 - 自作スキーマでは PostgreSQL ENUM は使用禁止（ORM 生成も含む）。外部依存自身が管理する内部スキーマはすべて例外。River 等の内部型を業務列には使わない。TEXT + 名前付き CHECK 制約で許容値を明記する。アプリ側の enum 相当は可。
 - JSON は原則 JSONB。トップレベルの型を CHECK で制約する（object/array/null 等）。SQL NULL と JSON null を区別。複雑怪奇な CHECK を作らず、参照・検索・制約・更新が必要な値は通常カラム／関連表にする。
-- 所有・親子関係は FK、unique、必要なら workspace を含む複合 FK で保証。所有関係の cascade はライフサイクルが一致する場合に限る。ユーザー削除は要件に合わせ、無条件の物理削除禁止にしない（削除）。
+- 所有・親子関係は FK、unique、必要なら workspace を含む複合 FK で保証。所有関係の cascade はライフサイクルが一致する場合に限る。ユーザー削除は要件に合わせ、無条件の物理削除禁止にしない（[削除](data-lifecycle.md)）。
 - 時点は timestamptz、UTC 基準、API RFC 3339、表示は利用者のタイムゾーン。日付のみ（date）・地域時刻・時点を区別する。
 
 ```sql
@@ -52,4 +52,4 @@ Workspace の設計時に、分離対象、漏えい時の影響、DB に接続�
 
 ## テストと運用
 
-実 migration 適用後の実 DB で SELECT、業務上重要な cascade / restrict、UNIQUE・冪等性、CHECK、越境制約を検証する。全 column や通常 index の存在・schema の逐語一致だけをテストしない。migration が作られてから適用後の test を追加する。SQL injection を防ぐ parameter binding、pool、context、transaction、deadline、query 計測。実際の schema・migration・生成 SQL を同期する。バックアップ・復元演習は 復元。
+実 migration 適用後の実 DB で SELECT、業務上重要な cascade / restrict、UNIQUE・冪等性、CHECK、越境制約を検証する。全 column や通常 index の存在・schema の逐語一致だけをテストしない。migration が作られてから適用後の test を追加する。SQL injection を防ぐ parameter binding、pool、context、transaction、deadline、query 計測。実際の schema・migration・生成 SQL を同期する。バックアップ・復元演習は [復元](../deployment/backup-restore.md)。

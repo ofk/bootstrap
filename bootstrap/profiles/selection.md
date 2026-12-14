@@ -8,4 +8,4 @@ Web はデプロイ先を確認してから Go + SPA を DEFAULT として検討
 
 プロファイルは組み合わせ可能。API、Worker、CLI、SPA、Storage、検索等の各機能を要件により選択する。Web サービスの Foundation は Workspace、認証、認可、監査、Service Account。各段階で実際に必要な構成だけを作る。単体 CLI に Web の Foundation は不要。将来の技術選定の原則はプロジェクト内に残す。
 
-SPA があるときはバックエンド言語にかかわらず SPA と [TypeScript](../languages/typescript/README.md) の両方を読む。永続化では 復元、RDB では [移行](../capabilities/migrations.md) を初期設計から扱う。
+SPA があるときはバックエンド言語にかかわらず SPA と [TypeScript](../languages/typescript/README.md) の両方を読む。永続化では [復元](../deployment/backup-restore.md)、RDB では [移行](../capabilities/migrations.md) を初期設計から扱う。

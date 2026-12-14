@@ -39,12 +39,14 @@
 - [監査](capabilities/audit.md)
 - [Service Account](capabilities/service-accounts.md)
 - [制限](capabilities/limits.md)
+- [削除](capabilities/data-lifecycle.md)
 
 ## DB・ファイル・検索
 
 - [RDB の移行](capabilities/migrations.md)
 - [PostgreSQL](capabilities/postgresql.md)
 - [Storage](capabilities/storage.md)
+- [復元](deployment/backup-restore.md)
 
 ## CLI（認証は連携時）
 
