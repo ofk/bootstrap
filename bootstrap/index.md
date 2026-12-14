@@ -44,6 +44,7 @@
 
 - [RDB の移行](capabilities/migrations.md)
 - [PostgreSQL](capabilities/postgresql.md)
+- [Storage](capabilities/storage.md)
 
 ## CLI（認証は連携時）
 

@@ -23,4 +23,6 @@
 
 ## AWS とエミュレーター
 
+[S3 の署名 URL](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html) は期限内の再利用と同じキーへの上書きを考慮する。[CopyObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_CopyObject.html) はコピー元の版や条件、metadata の継承、200 内のエラーを確認。単一の CopyObject は 5 GB まで。大容量では [multipart](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html) で転送と永続化の双方を確認する。[POST policy](https://docs.aws.amazon.com/AmazonS3/latest/developerguide/sigv4-HTTPPOSTConstructPolicy.html) は content-length-range を指定できる。容量上限や転送先の変更時に不正サイズ、上書き、未完了パートの回収を再検証する。
+
 [AWS Emulator](https://github.com/aws/aws-emulator)、[Ministack](https://github.com/ministackorg/ministack)、[Moto](https://docs.getmoto.org/en/latest/docs/services/s3.html)、S3 特化の実装は用途ごとの比較候補。[AWS Emulator の制約](https://docs.aws.amazon.com/emulator/latest/userguide/what-is-service.html) には IAM・リソースポリシーの評価の違いとメモリ上の状態保持がある。採用・更新時に配布元、ライセンス、保守状況、実際に使う API の正常・拒否例を確認する。署名の期限切れや条件付きコピーの不一致を含める。AWS 実環境・エミュレーターでの転送は未実施。

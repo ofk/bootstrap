@@ -29,3 +29,5 @@ Go では実装を通じて仕様が具体化するため [Huma](../adr/0014-go-
 ## 非同期とファイル
 
 PostgreSQL + River は DB 更新と job 登録を同一 transaction で行える点が魅力。内部 Job と公開 Operation は目的が違うので分離。resource status と operation status の値は別でよい。status の名前を標準化したのは外部に処理状況を表すため。重い S3 削除等は job、SSE/LLM stream は目的が異なり一律 timeout/queue に押し込めない。TS 元プロジェクトの DB polling + BullMQ の使い分けは選定例として保存したが標準に強制しない。
+
+S3 二段階 upload は転送と業務 API を分ける。一時 bucket 24h lifecycle、key を渡し永続 copy、client の Content-Type を信頼しない。通常は署名付き PUT、受信時のサイズ制限には署名付き POST、大容量には転送とコピーの両方で multipart を検討する。signed PUT の再利用/上書き、検証後の置換、削除時の旧 object、孤児を扱う必要がある。PV では外部 S3 互換 server を自作せず必要な契約のみ実装する案。削除は soft delete に逃げず最終物理削除。User/Workspace も対象。ただし監査や backup の保持とは整合が必要。
