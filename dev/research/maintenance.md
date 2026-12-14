@@ -9,6 +9,10 @@ macOS arm64、Git 2.55.0。既存の導入版で必要な機能と公式の設�
 
 更新時は新規 setup、help、原本 SHA-256、整形冪等性、依存・削除・部分 stage、オフラインの hook 成否、ZIP の失敗保護を再試験。実施手順は [保守手順](../maintenance.md)。
 
+## Python の型検査の分担
+
+[ty の FAQ](https://docs.astral.sh/ty/reference/typing-faq/) と上記の固定版で確認。架空の関数で `ty check --error-on-warning` は int を返すと宣言して str を返す例を検出した。一方、未注釈の `def f(x): return x` は通った。同じ関数に `ruff check --select ANN` を実行すると ANN001 と ANN201 が報告された。Python の採用時には実際の依存、動的な型、明示的な Any、警告の終了値も調べる。保守用の設定をそのまま配布先に固定しない。
+
 ## 既存案件での部分導入
 
 2026-12-14、macOS arm64 の一時リポジトリで [既存案件の手順](../../bootstrap/existing.md) の一部を実行した。例に使った言語やツールの版は採用の推奨値ではない。
