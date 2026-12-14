@@ -21,6 +21,9 @@
 ## Web サービスの選定
 
 - [プロファイル選定](profiles/selection.md)
+- [Go SPA](profiles/go-spa.md)
+- [TS モノレポ](profiles/typescript-monorepo.md)
+- [Python SPA](profiles/python-spa.md)
 
 ## Go
 
