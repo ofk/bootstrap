@@ -103,3 +103,32 @@ class Checks(unittest.TestCase):
         secret = "ghp_" + "Ab123dEfG" * 4
         (self.repo / "dev/token.md").write_text("# token\n" + secret)
         self.check_changes("leaks found")
+
+    def test_既存hookと競合する場合は設定を変えない(self):
+        setup = ROOT / "dev/checks/install-hook.sh"
+        (self.repo / ".githooks").mkdir()
+        (self.repo / ".githooks/pre-commit").touch(mode=0o755)
+        for kind in ("pre-commit", "pre-push"):
+            custom = self.repo / ".git/hooks" / kind
+            custom.write_text("#!/bin/sh\nexit 1\n")
+            custom.chmod(0o755)
+            result = subprocess.run(
+                ["sh", setup], cwd=self.repo, env=self.env, check=False, capture_output=True
+            )
+            self.assertEqual(result.returncode, 1)
+            self.assertEqual(
+                self.run_git("config", "--local", "--list", "--name-only").count(b"core.hookspath"),
+                0,
+            )
+            custom.unlink()
+        self.run_git("config", "core.hooksPath", "custom")
+        result = subprocess.run(
+            ["sh", setup], cwd=self.repo, env=self.env, check=False, capture_output=True
+        )
+        self.assertEqual(result.returncode, 1)
+        self.assertEqual(self.run_git("config", "core.hooksPath"), b"custom\n")
+
+        self.run_git("config", "--unset", "core.hooksPath")
+        for _ in range(2):
+            subprocess.run(["sh", setup], cwd=self.repo, env=self.env, check=True)
+            self.assertEqual(self.run_git("config", "core.hooksPath"), b".githooks\n")

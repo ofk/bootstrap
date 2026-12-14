@@ -15,10 +15,10 @@ mise ls --current --local
 '''
 
 [tasks.setup]
-description = "文書の検査環境を復元する"
+description = "検査環境を復元し、このリポジトリの hook を有効にする"
 usage = 'before_help "初回または依存更新時に実行。プラグイン取得には通信が必要"'
 depends = ["versions"]
-run = ["uv sync --locked", "dprint output-file-paths >/dev/null"]
+run = ["uv sync --locked", "dprint output-file-paths >/dev/null", "sh dev/checks/install-hook.sh"]
 
 [tasks.fmt]
 description = "原本を除く Markdown・JSON と検査用 Python を整形する"

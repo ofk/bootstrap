@@ -1,0 +1,4 @@
+#!/bin/sh
+set -eu
+export MISE_OFFLINE=1 MISE_AUTO_INSTALL=0
+exec mise run check:staged
