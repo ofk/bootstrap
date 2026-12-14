@@ -29,6 +29,7 @@
 
 - [HTTP API](contracts/http-api.md)
 - [HTTP 運用](contracts/http-runtime.md)
+- [互換性](contracts/client-compatibility.md)
 
 ## CLI（認証は連携時）
 
