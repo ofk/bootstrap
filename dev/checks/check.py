@@ -13,6 +13,8 @@ from urllib.parse import unquote, urlsplit
 
 from markdown_it import MarkdownIt
 
+ENTRY = "bootstrap/README.md"
+INDEX = "bootstrap/index.md"
 TOOLS = [
     "mise.toml",
     "mise.lock",
@@ -79,7 +81,9 @@ def document(path: Path) -> tuple[list[str], set[str]]:
 
 def documents(files: set[str]) -> None:
     docs = {p: document(Path(p)) for p in sorted(files) if p.endswith(".md")}
+    edges = {}
     for name, (links, _) in docs.items():
+        edges[name] = []
         for link in links:
             url = urlsplit(link)
             if url.scheme in {"http", "https", "mailto"}:
@@ -90,8 +94,27 @@ def documents(files: set[str]) -> None:
             )
             where = f"{name} → {link}"
             require(not url.scheme and not url.netloc and target in files, where)
+            if name.startswith("bootstrap/"):
+                # 配布先では .bootstrap/ に改名する。いったん外へ出て戻るリンクも壊れる。
+                local = posixpath.normpath(
+                    posixpath.join(posixpath.dirname(name.removeprefix("bootstrap/")), path)
+                )
+                require(target.startswith("bootstrap/") and not local.startswith("../"), where)
             if url.fragment:
                 require(target in docs and unquote(url.fragment) in docs[target][1], where)
+            edges[name].append(target)
+    require(
+        edges.get(ENTRY, [])[:3] == ["bootstrap/procedure.md", "bootstrap/deliverables.md", INDEX],
+        f"{ENTRY}: 手順・完了条件・索引の順に案内する",
+    )
+    for name in sorted(files):
+        if not name.startswith("bootstrap/"):
+            continue
+        require(name.endswith((".md", ".json")), f"配布対象外: {name}")
+        if name in {ENTRY, INDEX, "bootstrap/procedure.md", "bootstrap/deliverables.md"}:
+            continue
+        parent = "bootstrap/languages/typescript/README.md" if name.endswith(".json") else INDEX
+        require(name in edges[parent], f"{parent} から探索不能: {name}")
 
 
 def verify(files: set[str], selected: set[str], full: bool) -> None:
@@ -145,6 +168,9 @@ def main(mode: str) -> None:
             "検査基盤の未 stage 差分を分離してください",
         )
     else:
+        # 全無視の .gitignore は git ls-files --exclude-standard から自身も消える。
+        for ignore in Path("bootstrap").rglob(".gitignore"):
+            raise ValueError(f"配布対象外: {ignore}")
         paths = (paths | extra) - git("ls-files", "--deleted")
         changed |= unstaged
     if mode != "all" and not changed:

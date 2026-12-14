@@ -34,7 +34,7 @@ class Checks(unittest.TestCase):
         ):
             if (ROOT / item).is_file():
                 shutil.copy(ROOT / item, self.repo)
-        for folder in ("dev",):
+        for folder in ("bootstrap", "dev"):
             shutil.copytree(
                 ROOT / folder, self.repo / folder, ignore=shutil.ignore_patterns("__pycache__")
             )
@@ -97,6 +97,44 @@ class Checks(unittest.TestCase):
         self.check_changes(None, "staged")
         self.assertEqual(doc.read_text(), "{")
         self.assertEqual(self.run_git("show", ":dev/new.json"), b"{}\n")
+
+    def test_全無視の設定自身が未追跡でも検出する(self):
+        self.copy_docs()
+        (self.repo / "bootstrap/.gitignore").write_text("*\n")
+        self.check_changes("bootstrap/.gitignore")
+
+    def test_入口の順序と配布外を経由するリンクを拒否する(self):
+        self.copy_docs()
+        doc = self.repo / "bootstrap/README.md"
+        original = doc.read_text()
+        doc.write_text(original.replace("(procedure.md)", "(index.md)", 1))
+        self.check_changes("手順・完了条件")
+        doc.write_text(original + "\n[戻り](../bootstrap/index.md)\n")
+        self.check_changes("../bootstrap/index.md")
+
+    def test_配布境界と探索漏れと構文(self):
+        self.copy_docs()
+        doc = self.repo / "bootstrap/README.md"
+        initial = doc.read_text()
+        for value, expected in [
+            ("[外](../dev/README.md)", "dev/README.md"),
+            ("[外][x]\n\n[x]: %2E%2E/dev/README.md", "dev/README.md"),
+            ("![図](/dev/README.md)", "dev/README.md"),
+            ("[章](index.md#missing)", "missing"),
+            ("\x60\x60\x60json\n{\n\x60\x60\x60", "JSON"),
+            ("\x60\x60\x60sh\ntrue", "fence"),
+        ]:
+            with self.subTest(value=value):
+                doc.write_text(initial + "\n" + value + "\n")
+                self.check_changes(expected)
+        doc.write_text(initial)
+        for name in (".gitignore", "new.md", "test.key"):
+            extra = self.repo / "bootstrap" / name
+            extra.write_text("# 追加\n")
+            self.check_changes(name)
+            extra.unlink()
+        (self.repo / "bootstrap/link.md").symlink_to(doc)
+        self.check_changes("link.md")
 
     def test_秘密を拒否し内容を出力しない(self):
         self.copy_docs()

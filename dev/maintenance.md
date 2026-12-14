@@ -1,6 +1,6 @@
 # 保守手順
 
-ルートの [作業指示](../AGENTS.md) と [保守索引](README.md)、該当 ADR、配布入口 を確認する。保守環境は macOS/Linux と Git、POSIX シェル、unzip を想定する。
+ルートの [作業指示](../AGENTS.md) と [保守索引](README.md)、該当 ADR、[配布入口](../bootstrap/README.md) を確認する。保守環境は macOS/Linux と Git、POSIX シェル、unzip を想定する。
 
 ## 初回と更新
 
