@@ -27,6 +27,7 @@
 - [0014 Go の公開契約と HTTP ルーティングの責務を分ける](adr/0014-go-http-routing.md)
 - [0015 Web の業務機能に先立って Workspace と認可境界を設計する](adr/0015-workspace-foundation.md)
 - [0016 業務 API の 401 と SPA のログアウト・再認証を統一する](adr/0016-session-transitions.md)
+- [0017 PostgreSQL の型の所有境界と行の分離を決める](adr/0017-postgresql-and-isolation.md)
 
 ## 根拠と検証
 

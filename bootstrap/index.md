@@ -39,6 +39,10 @@
 - [Service Account](capabilities/service-accounts.md)
 - [制限](capabilities/limits.md)
 
+## DB・ファイル・検索
+
+- [PostgreSQL](capabilities/postgresql.md)
+
 ## CLI（認証は連携時）
 
 - [CLI](workloads/cli.md)

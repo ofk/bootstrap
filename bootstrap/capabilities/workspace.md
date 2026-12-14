@@ -20,6 +20,6 @@ API は Role と実際の capabilities を返す。UI は Role 名の分岐を�
 
 ## 全境界とテスト
 
-DB query に workspace scope と親子の所属を含める。Storage key、Worker payload、検索 query/aggregation、cache key、監査、CLI に同一境界を適用する。Service Account は workspace/resource scope を持つ。PostgreSQL では設計時にテナント間の分離要件と本番のアクセス経路から RLS の採否 を提案する。別 workspace の公開 ID を知る攻撃、URL parent と child の不一致、取得/変更/削除/一覧/件数/検索/ファイル/worker 越境、Membership 取消、権限変更、最後の Owner、競合、未知メールの参加・取消をテストする。存在漏えいを避ける error policy を定義。UI 非表示は認可ではない。
+DB query に workspace scope と親子の所属を含める。Storage key、Worker payload、検索 query/aggregation、cache key、監査、CLI に同一境界を適用する。Service Account は workspace/resource scope を持つ。PostgreSQL では設計時にテナント間の分離要件と本番のアクセス経路から [RLS の採否](postgresql.md#row-level-securityrlsの判断) を提案する。別 workspace の公開 ID を知る攻撃、URL parent と child の不一致、取得/変更/削除/一覧/件数/検索/ファイル/worker 越境、Membership 取消、権限変更、最後の Owner、競合、未知メールの参加・取消をテストする。存在漏えいを避ける error policy を定義。UI 非表示は認可ではない。
 
 UI の基本は workspace switcher、sidebar、breadcrumb、メンバーと設定、capability に応じた表示。ローカルには複数 workspace、複数 role、外部 user、未登録 user を用意する。

@@ -12,13 +12,15 @@ Go+SPA は一つの binary に埋め込めて取り回しがよい。Go のフ�
 
 Workspace を Web の必須土台にする理由は、データ帰属と認可の後付けが高コストだから。Tenant 型と個人＋グループ型を共通モデルで扱える。ユーザーは、招待メール、招待承認等の大きな機構を不要と考えている。メールによる事前参加許可・既存 user の即追加・未知 user の初回ログイン時追加が第一案。登録有無の照会を避けたいという懸念があるため、共通応答、権限、rate limit、一覧の推測可能性を明記した。email は恒久 identity ではない。期限・取消・確認済み email・同時追加の安全性は相談中に提案した具体化であり、製品のプライバシー要件によって変更できる。
 
-Role と Capability を分け、UI の role 分岐をなくす。固定 Role の具体的 matrix（Owner/Admin/Member/Viewer）は実例で、すべての製品に同じものを強制しない。server による認可が正。最後の owner と付与権限の不変条件は安全上必要。RLS の推奨 は分離対象と DB の公開範囲に依存する。単一主体では優先度が低く、企業間で共有するテーブルでは強く推奨し、クライアントがテーブルを直接操作する構成では原則採用する。Feature flags は UI へ effective capabilities として統合できるが、認可・契約・機能 availability・quota は内部責務を分ける。
+Role と Capability を分け、UI の role 分岐をなくす。固定 Role の具体的 matrix（Owner/Admin/Member/Viewer）は実例で、すべての製品に同じものを強制しない。server による認可が正。最後の owner と付与権限の不変条件は安全上必要。[RLS の推奨](../../bootstrap/capabilities/postgresql.md) は分離対象と DB の公開範囲に依存する。単一主体では優先度が低く、企業間で共有するテーブルでは強く推奨し、クライアントがテーブルを直接操作する構成では原則採用する。Feature flags は UI へ effective capabilities として統合できるが、認可・契約・機能 availability・quota は内部責務を分ける。
 
 [業務 API の 401](../adr/0016-session-transitions.md) は自前の認証必須操作で再認証が必要なことを表す。ログイン済みの SPA ではこの契約を使い、HTTP client から共通の認証処理へ失効を一度だけ伝える。明示的ログアウトではサーバー側の失効後にページ全体を遷移させる。入力中の失効では root が業務画面を隠し、利用者に理由と未保存の影響を伝えてから再ログインに進む。認証に関する遷移をバージョン更新より優先する。
 
 Service Account は継続的な AI/CLI 利用を見越して標準化する。Credential を分け最大2有効キーで rotation、有効期限・resource scope・失効。人間の CLI 認証は正規 IdP の OAuth を経由、Proxy の refresh token を払い出さない。ブラウザ有りは PKCE、headless は device flow を採用時に検証。単体 CLI にまで Web の Service Account を持ち込まない。
 
 ## データと API
+
+PostgreSQL は第一選択。Go では pgx/sqlc で SQL を直接管理する。自作 PostgreSQL ENUM は運用が難しかった経験から禁止、TEXT と名前付き CHECK。[外部依存の内部型](../adr/0017-postgresql-and-isolation.md) は例外。JSONB は型の CHECK、過剰な複雑さは不要。内部整数 ID と public_id を分離し、指定の読み違えにくい alphabet と14文字を共通仕様にした。slug は原則不要。bigint、UNIQUE、collision retry 等は安全な具体化。NOT NULL は原則、NULL が意味を持つときは許容。UTC・timestamptz・RFC 3339 を採用。
 
 業務 API はネットワークによって PUT/DELETE が制限される想定から GET/POST に限定。GET resource と POST verb を統一し、親階層を省略しない。Web/API/S3 の path の対応は理解しやすさが目的。cursor pagination は可変件数、全件は構造上上限がある場合のみ。既定50/max100を標準案とし、負荷に応じて小さくできる。RFC 9457 と Huma の相性から Problem Details、英語 code/detail/params、UI 日本語。OpenAPI が言語間契約。エラー拡張フィールドは RFC の必須項目ではない。
 
