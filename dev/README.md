@@ -20,11 +20,13 @@
 - [0008 作業ごとの worktree・ブランチ命名とマージの完了条件](adr/0008-worktree-integration.md)
 - [0009 プロジェクト構成ごとに整形と検査の担当を決める](adr/0009-project-tooling.md)
 - [0010 開発用ポートの割り当てと環境の分離](adr/0010-local-resources.md)
+- [0011 秘密情報と AI の実験環境を分離する](adr/0011-secrets-and-local-testing.md)
 
 ## 根拠と検証
 
 - [提供原本の由来と現在の規約との差](research/source-notes.md)
 - [保守環境と大容量資産](research/maintenance.md)
 - [並列開発・ローカル資源・サービス撤収](research/operations.md)
+- [標準・認証・秘密・ストレージ](research/protocols.md)
 
 製品ごとの構成は利用先で再検証する。提供者が明示した好みと相談時の提案を区別し、採否の根拠を ADR と設計に記す。未確定の領域を無理に確定しない。

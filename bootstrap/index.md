@@ -8,6 +8,7 @@
 - [AI・ADR・Git](core/workflow.md)
 - [品質・テスト](core/quality-testing.md)
 - [文書・言語](core/documentation.md)
+- [設定・セキュリティ](core/security.md)
 - [リリース](core/release.md)
 
 ## 全プロジェクトの開発環境
