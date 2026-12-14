@@ -31,6 +31,10 @@
 - [HTTP 運用](contracts/http-runtime.md)
 - [互換性](contracts/client-compatibility.md)
 
+## Web の土台
+
+- [Workspace・認可](capabilities/workspace.md)
+
 ## CLI（認証は連携時）
 
 - [CLI](workloads/cli.md)

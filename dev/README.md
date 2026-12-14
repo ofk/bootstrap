@@ -25,6 +25,7 @@
 - [0012 本番環境から逆算し Web では Go を第一候補にする](adr/0012-deployment-and-profiles.md)
 - [0013 Web と CLI の公開契約を OpenAPI で定義する](adr/0013-public-contracts.md)
 - [0014 Go の公開契約と HTTP ルーティングの責務を分ける](adr/0014-go-http-routing.md)
+- [0015 Web の業務機能に先立って Workspace と認可境界を設計する](adr/0015-workspace-foundation.md)
 
 ## 根拠と検証
 
