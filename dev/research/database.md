@@ -6,6 +6,8 @@
 
 [ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html) のロックと依存関係、[CHECK と NULL](https://www.postgresql.org/docs/current/ddl-constraints.html)、[Squawk の改名検査](https://squawkhq.com/docs/renaming-column)、[段階的に旧列の利用を止める例](https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/) を確認。
 
+- label を title に RENAME して値を読めることを確認し rollback。次に新列追加、既存行コピー、旧列だけ更新を実行。件数は不変でも `WHERE label IS DISTINCT FROM title` は1件。再同期後に0件。新列に NOT NULL を設定し、pg_dump -Fc と pg_restore で別の空 DB へ復元、新旧値と job 1件を確認。旧列 DROP 後の旧 SQL はエラー、新列は更新後の値を返す。これは旧 writer の模擬で、多重書き込みの負荷試験ではない。
+- status の TEXT と metadata の JSONB に名前付き CHECK を設定。不正な状態と配列の挿入を拒否した。Squawk 2.75.0 で RENAME COLUMN と DROP COLUMN を含む SQL は終了値1。renaming-column、ban-drop-column、ロック待ち等を検出。lint では値の保存を証明できない。
 - [River のトランザクション](https://riverqueue.com/docs/transactional-enqueueing) を v0.51.2、riverpgxv5、pgx v5.13.0 で検証。rivermigrate の適用後、業務 INSERT と InsertTx を同じ tx で実行。rollback で双方0件、commit で双方1件。[公式 migration](https://github.com/riverqueue/river/blob/v0.51.2/riverdriver/riverpgxv5/migration/main/002_initial_schema.up.sql) の river_job_state は pg_type.typtype=e。外部所有の扱いは [ADR 0017](../adr/0017-postgresql-and-isolation.md)。
 - [Huma](https://huma.rocks/features/response-errors/) v2.41.0 と chi v5.5.0 の httptest で Error409Conflict は 409、application/problem+json、status・title・detail を返し、独自 code/params はなかった。OpenAPI の JSON 出力と [embed](https://pkg.go.dev/embed) の package 下の HTML 読み込みも確認。
 
@@ -19,5 +21,6 @@ DB・driver・runner・生成器・本番権限・データ量・ロールアウ
 
 ## 移行と分離の確認
 
+- [Goose](https://github.com/pressly/goose) では SQL ファイルを embed.FS から適用できる。履歴の作成や修正には書き込み可能なファイルが必要。[golang-migrate](https://github.com/golang-migrate/migrate) も CLI と Go から利用できる。今回の比較は仕様まで。製品の SQL、実行ロール、複数 Pod による競合、途中失敗、依存側の移行順で再評価する。
 - [RLS](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) を有効にした共有テーブルに Workspace ごとに1行ずつ用意した。所有者とは別の NOSUPERUSER・NOBYPASSRLS ロールに SELECT・INSERT・UPDATE を付与。USING と WITH CHECK で対象行の所属を `NULLIF(current_setting('app.workspace', true), '')` と比較した。
 - PostgreSQL 18.6、TCP 無効の一時 DB で同じ接続を再利用した。未設定時は0行、[SET LOCAL](https://www.postgresql.org/docs/current/sql-set.html) で指定した Workspace の1行だけが見えた。他方への所属変更と他方への追加は権限エラー。COMMIT 後と ROLLBACK 後は再び0行。これは信頼する API が認可後に値を設定する例。接続者自身が任意の値を設定できる構成の認可は保証しない。実際の pool・Worker・直接接続の認証情報は未検証。

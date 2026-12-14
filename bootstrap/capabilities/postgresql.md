@@ -2,6 +2,12 @@
 
 RDB が必要なら PostgreSQL DEFAULT。Go は [pgx + sqlc](https://docs.sqlc.dev/en/latest/guides/using-go-and-pgx.html) で SQL を管理する。動的な条件や並び順の組み合わせが多く、固定 SQL の保守が難しい箇所に限り query builder を比較する。値はバインドし、列名・ソート方向等は許可リストで選ぶ。Cloudflare D1/Hono、Python、その他の本番制約では環境に適合させる。
 
+## マイグレーション
+
+[列設計と安全な migration](migrations.md) は MUST。リリース後の適用済み履歴は維持し、未リリースでも保持対象のデータを守る。危険なロックや DDL の検査には [Squawk](https://squawkhq.com/) を第一候補にする。
+
+SQL の適用と履歴管理には別途 migration runner を選ぶ。Go では SQL ファイルを binary に埋め込める [Goose](https://github.com/pressly/goose) を第一候補とし、[golang-migrate](https://github.com/golang-migrate/migrate) 等も比較する。ローカルの mise タスクと本番の専用 Job 等から同じ移行を実行できるようにする。実行権限、同時実行の防止、トランザクション外で実行する DDL の扱い、途中失敗時の再開を検証する。River 等の依存側の migration との適用順も決める。
+
 ## モデルと制約
 
 - 内部主キー・外部キーは整数（PostgreSQL では bigint GENERATED ALWAYS AS IDENTITY を第一候補、Go int64）。公開する必要があり内部 ID を出さないレコードは public_id（UNIQUE、NOT NULL、変更しない）を持つ。API 境界は public_id、DB 内部・worker payload は内部 ID。slug は指示がなければ作らない。

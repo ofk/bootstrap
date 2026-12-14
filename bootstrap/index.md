@@ -41,6 +41,7 @@
 
 ## DB・ファイル・検索
 
+- [RDB の移行](capabilities/migrations.md)
 - [PostgreSQL](capabilities/postgresql.md)
 
 ## CLI（認証は連携時）

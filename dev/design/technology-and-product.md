@@ -20,7 +20,7 @@ Service Account は継続的な AI/CLI 利用を見越して標準化する。Cr
 
 ## データと API
 
-PostgreSQL は第一選択。Go では pgx/sqlc で SQL を直接管理する。自作 PostgreSQL ENUM は運用が難しかった経験から禁止、TEXT と名前付き CHECK。[外部依存の内部型](../adr/0017-postgresql-and-isolation.md) は例外。JSONB は型の CHECK、過剰な複雑さは不要。内部整数 ID と public_id を分離し、指定の読み違えにくい alphabet と14文字を共通仕様にした。slug は原則不要。bigint、UNIQUE、collision retry 等は安全な具体化。NOT NULL は原則、NULL が意味を持つときは許容。UTC・timestamptz・RFC 3339 を採用。
+PostgreSQL は第一選択。Go では pgx/sqlc で SQL を直接管理する。適用履歴の管理は SQL を埋め込める Goose、危険な DDL の検出は Squawk を優先する。自作 PostgreSQL ENUM は運用が難しかった経験から禁止、TEXT と名前付き CHECK。[外部依存の内部型](../adr/0017-postgresql-and-isolation.md) は例外。[列の設計・段階移行](../adr/0018-migration-safety.md) で保持対象を守る。JSONB は型の CHECK、過剰な複雑さは不要。内部整数 ID と public_id を分離し、指定の読み違えにくい alphabet と14文字を共通仕様にした。slug は原則不要。bigint、UNIQUE、collision retry 等は安全な具体化。NOT NULL は原則、NULL が意味を持つときは許容。UTC・timestamptz・RFC 3339 を採用。
 
 業務 API はネットワークによって PUT/DELETE が制限される想定から GET/POST に限定。GET resource と POST verb を統一し、親階層を省略しない。Web/API/S3 の path の対応は理解しやすさが目的。cursor pagination は可変件数、全件は構造上上限がある場合のみ。既定50/max100を標準案とし、負荷に応じて小さくできる。RFC 9457 と Huma の相性から Problem Details、英語 code/detail/params、UI 日本語。OpenAPI が言語間契約。エラー拡張フィールドは RFC の必須項目ではない。
 

@@ -30,7 +30,7 @@
 
 ## 変更範囲の判定
 
-通常開発は変更近傍の test → 影響 package の test/typecheck → 必要な lint/fmt check。commit は staged change と依存グラフを基準に適切な検査だけ実行し、多大な時間をかけない。単純な directory filter による取りこぼしに注意。api/worker/web/cli の局所差分、packages/internal の逆依存、OpenAPI や migration、root 設定・tool/lockfile、rename/delete、複数 component の変更を扱う。docs/dev の Markdown のみなら関連文書検査。OpenAPI は生成と Web/CLI の検証、migration は 破壊的変更のレビュー、migration lint と実 DB での新設・旧版からの移行検証。unknown な影響は安全側で全検証。
+通常開発は変更近傍の test → 影響 package の test/typecheck → 必要な lint/fmt check。commit は staged change と依存グラフを基準に適切な検査だけ実行し、多大な時間をかけない。単純な directory filter による取りこぼしに注意。api/worker/web/cli の局所差分、packages/internal の逆依存、OpenAPI や migration、root 設定・tool/lockfile、rename/delete、複数 component の変更を扱う。docs/dev の Markdown のみなら関連文書検査。OpenAPI は生成と Web/CLI の検証、migration は [破壊的変更のレビュー](../capabilities/migrations.md)、migration lint と実 DB での新設・旧版からの移行検証。unknown な影響は安全側で全検証。
 
 hook が未 stage の変更を勝手に stage/上書きしない。部分 stage と working tree の相違で検査がすり抜けないよう staged snapshot で検査、または安全に拒否・明示する。hook で fmt を実行する場合も対象と stage の扱いを明記し、検査モードを第一候補にする。全 E2E やネットワーク依存の外部リンクチェックは毎コミットで強制しない。関連 E2E は重要境界の変更時・リリース前に実施。`check` は全体検証の共通入口で将来 CI に載せられるようにする。
 

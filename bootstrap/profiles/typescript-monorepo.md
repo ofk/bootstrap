@@ -4,7 +4,7 @@ Cloudflare Workers、Yjs の多用、JS 共有に利点がある場合に選択�
 
 `apps/*` は言語・Turbo 管理を問わず独立した実行・デプロイ単位。apps/api、apps/web、apps/worker、apps/cli 等は必要なものだけ。apps 間の直接 import と packages から apps への import を禁止。`packages/*` は共有価値がある責務だけ、依存は基盤側へ向ける。UI 専用 package は server/DB package に依存しない。DB package は UI/HTTP/queue 固有の都合に依存しない。apps/web は generated client を使い DB/queue に直接アクセスしない。shadcn/ui は packages/ui（生成・取得ソースと自作を分離）。
 
-API は認証・認可・入力・応答契約を担当し、DB 層を介して永続化する。長時間処理は request に抱え込まない。worker は API 実装に依存させず、永続結果は DB に残す。Drizzle 等を使う場合は schema 変更時に migration も更新する。原本にある durable worker と interactive worker の分割は別々の配送要件がある場合だけ検討する。
+API は認証・認可・入力・応答契約を担当し、DB 層を介して永続化する。長時間処理は request に抱え込まない。worker は API 実装に依存させず、永続結果は DB に残す。Drizzle 等を使う場合は schema 変更時に [migration](../capabilities/migrations.md) も更新する。原本にある durable worker と interactive worker の分割は別々の配送要件がある場合だけ検討する。
 
 共有 package を追加するのは依存方向・責務を改善する場合のみ。公開入口は named export を基本とし、既存慣例に応じて barrel（export * 等）を検討するが意図しない公開は禁止。内部だけのコードを公開 file から分離し relative import、外部 consumer のない subpath export を追加しない。
 
