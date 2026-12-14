@@ -117,11 +117,12 @@ class Checks(unittest.TestCase):
         doc.write_text(original + "\n[戻り](../bootstrap/index.md)\n")
         self.check_changes("../bootstrap/index.md")
 
-    def test_既存案件の診断への案内を欠かさない(self):
+    def test_既存案件の診断と未掲載技術への案内を欠かさない(self):
         self.copy_docs()
         for name, link in [
             ("README.md", "existing.md"),
             ("procedure.md", "existing.md"),
+            ("existing.md", "languages/other.md"),
         ]:
             with self.subTest(name=name):
                 path = self.repo / "bootstrap" / name

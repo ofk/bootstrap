@@ -114,6 +114,7 @@ def documents(files: set[str]) -> None:
     for source, link in [
         (ENTRY, "existing.md"),
         ("bootstrap/procedure.md", "existing.md"),
+        ("bootstrap/existing.md", "languages/other.md"),
     ]:
         require(
             f"bootstrap/{link}" in edges.get(source, []),

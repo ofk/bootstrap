@@ -22,6 +22,10 @@
 
 - [プロファイル選定](profiles/selection.md)
 
+## 未掲載の技術
+
+- [言語・フレームワークへの適用](languages/other.md)
+
 ## Web 検証・利用文書
 
 - [E2E・Fixture・マニュアル](development/e2e.md)
