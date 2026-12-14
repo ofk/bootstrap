@@ -39,6 +39,7 @@
 - [HTTP 運用](contracts/http-runtime.md)
 - [互換性](contracts/client-compatibility.md)
 - [非同期処理](capabilities/jobs.md)
+- [Observability](deployment/observability.md)
 
 ## Web の土台
 
