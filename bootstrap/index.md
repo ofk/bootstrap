@@ -5,3 +5,4 @@
 ## 全プロジェクト
 
 - [開発原則](core/principles.md)
+- [AI・ADR・Git](core/workflow.md)

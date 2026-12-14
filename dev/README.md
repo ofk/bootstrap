@@ -13,9 +13,11 @@
 - [0002 キットの CC0 と利用先のライセンスを分ける](adr/0002-license.md)
 - [0003 初期化の判断基準と手順を配布する](adr/0003-distribute-knowledge.md)
 - [0004 既存プロジェクトでは診断と合意範囲の改善を分ける](adr/0004-incremental-adoption.md)
+- [0005 重要な判断を ADR に残し、TDD と自律コミットで進める](adr/0005-development-workflow.md)
 
 ## 根拠と検証
 
+- [提供原本の由来と現在の規約との差](research/source-notes.md)
 - [保守環境と大容量資産](research/maintenance.md)
 
 製品ごとの構成は利用先で再検証する。提供者が明示した好みと相談時の提案を区別し、採否の根拠を ADR と設計に記す。未確定の領域を無理に確定しない。

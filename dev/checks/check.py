@@ -1,5 +1,6 @@
 """配布文書と保守用ファイルを、作業ツリーまたは index の内容だけで検査する。"""
 
+import hashlib
 import json
 import os
 import posixpath
@@ -13,6 +14,9 @@ from urllib.parse import unquote, urlsplit
 
 from markdown_it import MarkdownIt
 
+SOURCES = {
+    "dev/research/sources/AGENTS.original.md": "b9a8f8b114e6a29c4048c09ad75522d87ea1dbfbe4a5e29593ba1c7908126679",
+}
 ENTRY = "bootstrap/README.md"
 INDEX = "bootstrap/index.md"
 TOOLS = [
@@ -126,6 +130,11 @@ def documents(files: set[str]) -> None:
 
 
 def verify(files: set[str], selected: set[str], full: bool) -> None:
+    for name, expected in SOURCES.items():
+        require(
+            name in files and hashlib.sha256(Path(name).read_bytes()).hexdigest() == expected,
+            f"提供原本の変更: {name}",
+        )
     for name in sorted(selected):
         if name.endswith(".json"):
             check_json(name, Path(name).read_text())
@@ -136,7 +145,7 @@ def verify(files: set[str], selected: set[str], full: bool) -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(name, target)
         subprocess.run(["gitleaks", "dir", "--no-banner", "--redact", scan], check=True)
-    formatted = sorted(p for p in selected if p.endswith((".md", ".json")))
+    formatted = sorted(p for p in selected - SOURCES.keys() if p.endswith((".md", ".json")))
     if formatted:
         subprocess.run(
             [

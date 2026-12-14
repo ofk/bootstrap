@@ -36,7 +36,7 @@ usage = 'before_help "一時ディレクトリの Git  を使用"'
 run = ".venv/bin/python -m unittest discover -s dev/checks -v"
 
 [tasks.check]
-description = "文書・秘密情報・検査コードと全テストを検証する"
+description = "文書・原本・秘密情報・検査コードと全テストを検証する"
 usage = 'before_help "未追跡を含む作業ツリー全体が対象"'
 depends = ["versions"]
 run = ".venv/bin/python dev/checks/check.py all"

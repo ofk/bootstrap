@@ -98,6 +98,11 @@ class Checks(unittest.TestCase):
         self.assertEqual(doc.read_text(), "{")
         self.assertEqual(self.run_git("show", ":dev/new.json"), b"{}\n")
 
+    def test_提供原本の改変を拒否する(self):
+        self.copy_docs()
+        (self.repo / "dev/research/sources/AGENTS.original.md").write_text("# 変更\n")
+        self.check_changes("提供原本の変更: dev/research/sources/AGENTS.original.md")
+
     def test_全無視の設定自身が未追跡でも検出する(self):
         self.copy_docs()
         (self.repo / "bootstrap/.gitignore").write_text("*\n")
