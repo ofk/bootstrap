@@ -25,3 +25,7 @@ PostgreSQL は第一選択。Go では pgx/sqlc で SQL を直接管理する。
 業務 API はネットワークによって PUT/DELETE が制限される想定から GET/POST に限定。GET resource と POST verb を統一し、親階層を省略しない。Web/API/S3 の path の対応は理解しやすさが目的。cursor pagination は可変件数、全件は構造上上限がある場合のみ。既定50/max100を標準案とし、負荷に応じて小さくできる。RFC 9457 と Huma の相性から Problem Details、英語 code/detail/params、UI 日本語。OpenAPI が言語間契約。エラー拡張フィールドは RFC の必須項目ではない。
 
 Go では実装を通じて仕様が具体化するため [Huma](../adr/0014-go-http-routing.md) の操作定義から OpenAPI を生成する。認証 callback・health・静的配信も扱うので、初期段階から chi を併用し、未登録パスと不許可メソッドの応答も統一する。SPA と API が URL を共有するため `/api/` 全体を backend が所有する。CloudFront 等で backend と static hosting を分離できる。/api/v1 は公開業務 API、health/auth は別。すべてを codegen に入れると client が不要な運用 endpoint に依存するため、実際の client contract に限定する（logout 等は必要に応じ含む）。health の path と text/plain は提案したローカル規約で、全世界の標準ではない。
+
+## 非同期とファイル
+
+PostgreSQL + River は DB 更新と job 登録を同一 transaction で行える点が魅力。内部 Job と公開 Operation は目的が違うので分離。resource status と operation status の値は別でよい。status の名前を標準化したのは外部に処理状況を表すため。重い S3 削除等は job、SSE/LLM stream は目的が異なり一律 timeout/queue に押し込めない。TS 元プロジェクトの DB polling + BullMQ の使い分けは選定例として保存したが標準に強制しない。

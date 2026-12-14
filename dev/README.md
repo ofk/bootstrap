@@ -29,6 +29,7 @@
 - [0016 業務 API の 401 と SPA のログアウト・再認証を統一する](adr/0016-session-transitions.md)
 - [0017 PostgreSQL の型の所有境界と行の分離を決める](adr/0017-postgresql-and-isolation.md)
 - [0018 列の変更と削除から既存データを守る](adr/0018-migration-safety.md)
+- [0019 内部ジョブと公開状態を分け、削除と復元を設計する](adr/0019-jobs-and-data-lifecycle.md)
 
 ## 根拠と検証
 

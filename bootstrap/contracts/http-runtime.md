@@ -18,4 +18,4 @@ Graceful shutdown：readiness を落とし新規受付を停止、in-flight requ
 
 ## Idempotency
 
-重複実行が問題になる POST は `Idempotency-Key` を第一候補にする。[IETF の文書](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) は採用時に状態と値の構文を確認する。草案を確定 RFC と扱わず、採用する版と外部サービス固有の契約を分けて記す。同一 key の scope（主体、workspace、operation）、payload fingerprint、同時実行、保存期限、失敗・再試行時の応答を定義する。同じ key に異なる対象や payload は拒否。再送でも現在の認可を確認し、保存結果を別主体や失効済み権限に返さない。DB UNIQUE / transaction と worker の再実行安全性、外部 API の冪等機能を合わせて保証する。HTTP header だけで解決したとしない。非同期の受付を 202、状態取得 URL を返す等は Jobs を参照。
+重複実行が問題になる POST は `Idempotency-Key` を第一候補にする。[IETF の文書](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/) は採用時に状態と値の構文を確認する。草案を確定 RFC と扱わず、採用する版と外部サービス固有の契約を分けて記す。同一 key の scope（主体、workspace、operation）、payload fingerprint、同時実行、保存期限、失敗・再試行時の応答を定義する。同じ key に異なる対象や payload は拒否。再送でも現在の認可を確認し、保存結果を別主体や失効済み権限に返さない。DB UNIQUE / transaction と worker の再実行安全性、外部 API の冪等機能を合わせて保証する。HTTP header だけで解決したとしない。非同期の受付を 202、状態取得 URL を返す等は [Jobs](../capabilities/jobs.md) を参照。

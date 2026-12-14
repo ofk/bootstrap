@@ -6,7 +6,7 @@ RDB が必要なら PostgreSQL DEFAULT。Go は [pgx + sqlc](https://docs.sqlc.d
 
 [列設計と安全な migration](migrations.md) は MUST。リリース後の適用済み履歴は維持し、未リリースでも保持対象のデータを守る。危険なロックや DDL の検査には [Squawk](https://squawkhq.com/) を第一候補にする。
 
-SQL の適用と履歴管理には別途 migration runner を選ぶ。Go では SQL ファイルを binary に埋め込める [Goose](https://github.com/pressly/goose) を第一候補とし、[golang-migrate](https://github.com/golang-migrate/migrate) 等も比較する。ローカルの mise タスクと本番の専用 Job 等から同じ移行を実行できるようにする。実行権限、同時実行の防止、トランザクション外で実行する DDL の扱い、途中失敗時の再開を検証する。River 等の依存側の migration との適用順も決める。
+SQL の適用と履歴管理には別途 migration runner を選ぶ。Go では SQL ファイルを binary に埋め込める [Goose](https://github.com/pressly/goose) を第一候補とし、[golang-migrate](https://github.com/golang-migrate/migrate) 等も比較する。ローカルの mise タスクと本番の専用 Job 等から同じ移行を実行できるようにする。実行権限、同時実行の防止、トランザクション外で実行する DDL の扱い、途中失敗時の再開を検証する。[River](jobs.md) 等の依存側の migration との適用順も決める。
 
 ## モデルと制約
 
