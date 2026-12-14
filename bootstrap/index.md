@@ -9,3 +9,7 @@
 - [品質・テスト](core/quality-testing.md)
 - [文書・言語](core/documentation.md)
 - [リリース](core/release.md)
+
+## 全プロジェクトの開発環境
+
+- [worktree と統合](development/worktrees.md)

@@ -14,7 +14,7 @@
 
 ## コミット
 
-AI は通常開発で適切な粒度のコミットを自律的に積み上げる（毎回の承認は不要）。1 commit = 単独で review 可能な一つの意図。各 checkout で存在する品質チェックが green。db/deps/ci の変更は可能なら分け、途中が壊れる場合は一緒にする。無関係な rename、整形、refactor を混ぜない。変更が混在するときは差分を確認し、意図ごとに stage する。ユーザーの変更を勝手に取り込まない。commit 前に staged diff とメッセージを照合する。push、force push、履歴書換え、デプロイ、削除など本番操作の権限は別。
+AI は通常開発で適切な粒度のコミットを自律的に積み上げる（毎回の承認は不要）。1 commit = 単独で review 可能な一つの意図。各 checkout で存在する品質チェックが green。db/deps/ci の変更は可能なら分け、途中が壊れる場合は一緒にする。無関係な rename、整形、refactor を混ぜない。変更が混在するときは差分を確認し、意図ごとに stage する。ユーザーの変更を勝手に取り込まない。commit 前に staged diff とメッセージを照合する。通常の実装依頼は push や統合の許可を含まない。作業開始時に [worktree と統合](../development/worktrees.md) を確認し、「PR を作成して」「マージして」の範囲を区別する。force push、履歴書換え、デプロイ、削除など本番操作の権限は別。
 
 Conventional Commits を標準とする。subject は日本語で主な意図を記す。type は feat / fix / refactor / test / docs / chore 等。scope は原則なし、運用注意がある db / deps / ci は用いる。本文が必要な場合は subject の後に空行を一つ、自然な日本語で diff から分からない Why を記述。機械的な Why ラベルや How の列挙は不要。
 

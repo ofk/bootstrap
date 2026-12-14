@@ -17,10 +17,12 @@
 - [0005 重要な判断を ADR に残し、TDD と自律コミットで進める](adr/0005-development-workflow.md)
 - [0006 品質基準を維持して変更の影響範囲を検証する](adr/0006-quality-and-testing.md)
 - [0007 コミットごとの利用文書と大容量資産を管理する](adr/0007-documentation-and-assets.md)
+- [0008 作業ごとの worktree・ブランチ命名とマージの完了条件](adr/0008-worktree-integration.md)
 
 ## 根拠と検証
 
 - [提供原本の由来と現在の規約との差](research/source-notes.md)
 - [保守環境と大容量資産](research/maintenance.md)
+- [並列開発・ローカル資源・サービス撤収](research/operations.md)
 
 製品ごとの構成は利用先で再検証する。提供者が明示した好みと相談時の提案を区別し、採否の根拠を ADR と設計に記す。未確定の領域を無理に確定しない。
