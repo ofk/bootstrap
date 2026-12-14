@@ -17,3 +17,7 @@ macOS arm64、Git 2.55.0。既存の導入版で必要な機能と公式の設�
 - 別の最小例で Ruff 0.17.7 の F401 を使い、片方のファイルで未使用 import を解消し、もう一方で発生させた。前後とも違反は1件で、診断対象のパスが変わった。解消後は0件。総件数だけでは新規違反を識別できない。既知の違反と照合する仕組みの実装は利用先で判断する。
 
 既存タスク、ランタイム、検査ツール、対象ファイルの区分が変わったら、旧手順の互換性、失敗時の終了値、違反の入れ替わりと再発を再検証する。
+
+## 大容量資産
+
+[Git LFS](https://git-lfs.com/) と [GitHub の登録手順](https://docs.github.com/en/repositories/working-with-files/managing-large-files/configuring-git-large-file-storage) を確認。3.8.1 の一時 repo で install --local、track、.gitattributes と架空 mp4 の登録を実施。check-attr は lfs、index はポインタ、commit 後 fsck は成功。ローカル git archive には実体が入った。[GitHub の source archive 設定](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-git-lfs-objects-in-archives-of-your-repository) は既定でポインタ。ホスト変更・導入時に別 clone、課金、アーカイブ、バックアップ実体を再検査する。リモート転送は未実施。

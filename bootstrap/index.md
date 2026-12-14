@@ -7,3 +7,5 @@
 - [開発原則](core/principles.md)
 - [AI・ADR・Git](core/workflow.md)
 - [品質・テスト](core/quality-testing.md)
+- [文書・言語](core/documentation.md)
+- [リリース](core/release.md)

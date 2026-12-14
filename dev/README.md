@@ -16,6 +16,7 @@
 - [0004 既存プロジェクトでは診断と合意範囲の改善を分ける](adr/0004-incremental-adoption.md)
 - [0005 重要な判断を ADR に残し、TDD と自律コミットで進める](adr/0005-development-workflow.md)
 - [0006 品質基準を維持して変更の影響範囲を検証する](adr/0006-quality-and-testing.md)
+- [0007 コミットごとの利用文書と大容量資産を管理する](adr/0007-documentation-and-assets.md)
 
 ## 根拠と検証
 
