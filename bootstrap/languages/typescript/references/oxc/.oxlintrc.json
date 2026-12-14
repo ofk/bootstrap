@@ -1,0 +1,136 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "ignorePatterns": [
+    "*/*/src/dist/**",
+    "apps/web/.react-router/**",
+    "apps/web/build/**",
+    "apps/web/src/api/**",
+    "packages/ui/**"
+  ],
+  "plugins": ["react", "unicorn", "typescript", "oxc", "import", "vitest", "jsx-a11y", "promise"],
+  "options": {
+    "typeAware": true,
+    "reportUnusedDisableDirectives": "error",
+    "denyWarnings": true
+  },
+  "categories": {
+    "correctness": "error",
+    "perf": "warn",
+    "suspicious": "warn"
+  },
+  "rules": {
+    "eqeqeq": ["error", "always", { "null": "ignore" }],
+    "no-var": "error",
+    "prefer-const": "error",
+    "no-console": ["warn", { "allow": ["warn", "error"] }],
+    "no-empty": "error",
+    "no-fallthrough": "error",
+    "no-redeclare": "error",
+    "no-shadow": "error",
+    "array-callback-return": "error",
+
+    "curly": "error",
+    "arrow-body-style": "error",
+    "func-style": ["error", "declaration", { "allowArrowFunctions": true }],
+    "prefer-template": "error",
+    "object-shorthand": "error",
+    "sort-imports": ["error", { "ignoreCase": true, "ignoreDeclarationSort": true }],
+
+    "no-unused-vars": [
+      "error",
+      {
+        "args": "all",
+        "argsIgnorePattern": "^_",
+        "destructuredArrayIgnorePattern": "^_",
+        "caughtErrorsIgnorePattern": "^_",
+        "reportUsedIgnorePattern": true
+      }
+    ],
+
+    "typescript/array-type": "error",
+    "typescript/consistent-type-definitions": "error",
+    "typescript/consistent-type-imports": "error",
+    "typescript/consistent-type-exports": "error",
+    "typescript/consistent-type-assertions": [
+      "error",
+      {
+        "assertionStyle": "as",
+        "objectLiteralTypeAssertions": "never",
+        "arrayLiteralTypeAssertions": "never"
+      }
+    ],
+    "typescript/ban-ts-comment": [
+      "error",
+      {
+        "ts-ignore": true,
+        "ts-nocheck": true,
+        "ts-expect-error": "allow-with-description",
+        "minimumDescriptionLength": 10
+      }
+    ],
+    "typescript/no-empty-object-type": "error",
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/no-require-imports": "error",
+    "typescript/no-unsafe-argument": "error",
+    "typescript/no-unsafe-assignment": "error",
+    "typescript/no-unsafe-call": "error",
+    "typescript/no-unsafe-member-access": "error",
+    "typescript/no-unsafe-return": "error",
+    "typescript/no-unsafe-type-assertion": "error",
+    "typescript/no-floating-promises": ["error", { "ignoreVoid": false, "checkThenables": true }],
+    "typescript/no-misused-promises": "error",
+    "typescript/switch-exhaustiveness-check": "error",
+
+    "import/consistent-type-specifier-style": "error",
+    "import/first": "error",
+    "import/no-duplicates": "error",
+    "import/no-default-export": "error",
+    "import/no-cycle": "error",
+    "import/no-self-import": "error",
+    "import/no-unassigned-import": ["warn", { "allow": ["**/*.css"] }],
+
+    "react/self-closing-comp": "error",
+    "react/jsx-boolean-value": "error",
+    "react/jsx-curly-brace-presence": ["error", { "props": "never", "children": "never" }],
+    "react/react-in-jsx-scope": "off",
+    "react/jsx-no-target-blank": "error",
+    "react/rules-of-hooks": "error",
+    "react/button-has-type": "error",
+    "react/no-danger": "error",
+
+    "unicorn/catch-error-name": ["error", { "name": "err", "ignore": ["^[a-z][A-Za-z0-9]*Err$"] }],
+    "unicorn/filename-case": "error",
+    "unicorn/prefer-node-protocol": "error",
+    "unicorn/error-message": "error",
+
+    "vitest/no-identical-title": "error",
+    "vitest/no-conditional-in-test": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.{test,spec}.{ts,tsx}", "**/__tests__/**/*", "**/tests/**/*.{ts,tsx}"],
+      "rules": {
+        "typescript/no-non-null-assertion": "off"
+      }
+    },
+    {
+      "files": [
+        "**/*.config.ts",
+        "apps/web/src/routes/**/*.{ts,tsx}",
+        "apps/web/src/routes.ts",
+        "apps/web/src/root.tsx"
+      ],
+      "rules": {
+        "import/no-default-export": "off",
+        "unicorn/filename-case": "off"
+      }
+    },
+    {
+      "files": ["**/scripts/*.ts"],
+      "rules": {
+        "no-console": "off"
+      }
+    }
+  ]
+}

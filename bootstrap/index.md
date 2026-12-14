@@ -26,6 +26,11 @@
 
 - [Go](languages/go/README.md)
 
+## TypeScript
+
+- [TypeScript](languages/typescript/README.md)
+- [Oxc 参考設定](languages/typescript/references/oxc/README.md)
+
 ## 未掲載の技術
 
 - [言語・フレームワークへの適用](languages/other.md)

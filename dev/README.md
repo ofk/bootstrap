@@ -30,5 +30,6 @@
 - [保守環境と大容量資産](research/maintenance.md)
 - [並列開発・ローカル資源・サービス撤収](research/operations.md)
 - [標準・認証・秘密・ストレージ](research/protocols.md)
+- [TypeScript・生成器・SPA](research/typescript.md)
 
 製品ごとの構成は利用先で再検証する。提供者が明示した好みと相談時の提案を区別し、採否の根拠を ADR と設計に記す。未確定の領域を無理に確定しない。

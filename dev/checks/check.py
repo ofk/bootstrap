@@ -14,8 +14,12 @@ from urllib.parse import unquote, urlsplit
 
 from markdown_it import MarkdownIt
 
+OXC = "bootstrap/languages/typescript/references/oxc/"
 SOURCES = {
     "dev/research/sources/AGENTS.original.md": "b9a8f8b114e6a29c4048c09ad75522d87ea1dbfbe4a5e29593ba1c7908126679",
+    OXC + "README.md": "3bba6821f3d9a7adc39af0f5bc491046d051556490d4c62acde4190851754074",
+    OXC + ".oxlintrc.json": "bf7353306addd8f1330d4b3c1eceff58406cda7478f6f3369380f687b687b2de",
+    OXC + ".oxfmtrc.json": "14495e7741dced03ad81d13ee4fe5eea9451c17fbd3644d765fec49ba3653280",
 }
 ENTRY = "bootstrap/README.md"
 INDEX = "bootstrap/index.md"
