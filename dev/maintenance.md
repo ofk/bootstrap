@@ -22,6 +22,6 @@ mise run check
 - `mise run fmt` は作業ツリーの Markdown、JSON、検査用 Python を整形。原本4点は対象外。`fmt:check` は確認だけ。
 - `check:changed` は stage・未 stage・未追跡の和を作業ツリーの内容で検査する。`check:staged` は pre-commit と同じく index を一時展開する。検査コード・設定の未 stage 変更は先に分離する。自動 stage / stash しない。
 - 配布・保守の文書だけなら対象の整形・JSON・秘密検査と全体の参照構造・Markdown・原本を確認する。削除・改名の旧パスも考慮する。ルート、ツール、その他の変更は全検査。`check` は常に全体。Gitleaks は検出補助なので差分の目視確認も行う。
-- `test` は正常・違反を確認。仕様・スクリプト変更は先に失敗を確認。整形の再実行、部分 stage を含む実コミット も確認する。外部 URL 全件の疎通は通常コミットから分離する。
+- `test` は正常・違反と README の ZIP 設置。仕様・スクリプト変更は先に失敗を確認。整形の再実行、部分 stage を含む実コミットと 代表シナリオ も確認する。外部 URL 全件の疎通は通常コミットから分離する。
 
 更新時は mise 本体の照合、各ツール版、`mise lock`、`uv lock`、[プラグイン](../dprint.json) と原本の組合せを再確認。[調査](research/compatibility.md) と再評価条件を更新する。配布先の実行仕様は保守者の設定から独立させる。GitHub Actions は作らない。push・公開には個別の指示が必要。

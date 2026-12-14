@@ -4,6 +4,7 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+from zipfile import ZipFile
 
 ROOT = Path.cwd()
 
@@ -191,3 +192,101 @@ class Checks(unittest.TestCase):
         for _ in range(2):
             subprocess.run(["sh", setup], cwd=self.repo, env=self.env, check=True)
             self.assertEqual(self.run_git("config", "core.hooksPath"), b".githooks\n")
+
+    def installation_recipes(self):
+        base = self.repo.parent
+        archive = base / "main.zip"
+        with ZipFile(archive, "w") as bundle:
+            for item in (ROOT / "bootstrap").rglob("*"):
+                if item.is_file():
+                    bundle.write(item, "bootstrap-main/" + str(item.relative_to(ROOT)))
+            bundle.writestr("bootstrap-main/dev/private.md", "配布対象外")
+        # 未公開の GitHub archive のみローカルの ZIP に置換し、展開と配置は本文を使う。
+        curl = base / "curl"
+        curl.write_text("""#!/bin/sh
+set -eu
+test "$1" = -fL
+test "$2" = -o
+test "$4" = https://github.com/ofk/bootstrap/archive/refs/heads/main.zip
+cp "$ARCHIVE" "$3"
+""")
+        curl.chmod(0o755)
+        self.env.update(PATH=str(base) + ":" + self.env["PATH"], ARCHIVE=str(archive))
+        recipe = (ROOT / "README.md").read_text().split("```sh\n", 1)[1].split("\n```", 1)[0]
+        install = recipe[recipe.index("(\n") :]
+        return recipe, install, archive
+
+    def execute(self, script):
+        return subprocess.run(
+            ["sh", "-c", script], cwd=self.repo, env=self.env, capture_output=True, check=False
+        )
+
+    def test_既存案件への配置は履歴と作業中の変更を維持する(self):
+        _, install, _ = self.installation_recipes()
+        instructions = self.repo / "AGENTS.md"
+        instructions.write_text("# 既存の指示\n")
+        self.run_git("add", "AGENTS.md")
+        self.run_git(
+            "-c", "user.name=Test", "-c", "user.email=test@example.invalid", "commit", "-qm", "既存"
+        )
+        instructions.write_text("# ステージ済み\n")
+        self.run_git("add", "AGENTS.md")
+        instructions.write_text("# 作業中\n")
+        note = self.repo / "note.txt"
+        note.write_text("未追跡")
+
+        def state():
+            return (
+                self.run_git("rev-parse", "HEAD"),
+                self.run_git("status", "--porcelain", "-uall"),
+                self.run_git("show", ":AGENTS.md"),
+                instructions.read_bytes(),
+                note.read_bytes(),
+            )
+
+        before = state()
+        result = self.execute(install)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertEqual(state(), before)
+        for name in ("existing.md", "languages/other.md"):
+            self.assertTrue((self.repo / ".bootstrap" / name).is_file(), name)
+        self.assertNotEqual(self.execute(install).returncode, 0)
+        self.assertEqual(state(), before)
+
+    def test_READMEの配置と失敗時の保護(self):
+        recipe, install, archive = self.installation_recipes()
+        base = self.repo.parent
+
+        (self.repo / "my-project").mkdir()
+        self.assertNotEqual(self.execute(recipe).returncode, 0)
+        self.assertFalse((self.repo / "my-project/.bootstrap").exists())
+        (self.repo / "my-project").rmdir()
+        self.assertEqual(self.execute(recipe).returncode, 0)
+        self.repo = self.repo / "my-project"
+        target = self.repo / ".bootstrap"
+
+        def files(path):
+            return {
+                str(f.relative_to(path)): f.read_bytes() for f in path.rglob("*") if f.is_file()
+            }
+
+        expected = files(ROOT / "bootstrap") | {".gitignore": b"*\n"}
+        self.assertEqual(files(target), expected)
+        self.assertEqual(self.run_git("status", "--porcelain", "-uall"), b"")
+        self.run_git("check-ignore", ".bootstrap/README.md")
+        self.assertNotEqual(self.execute(install).returncode, 0)
+        self.assertEqual(files(target), expected)
+        target.rename(base / "saved")
+        target.symlink_to(base / "missing")
+        self.assertNotEqual(self.execute(install).returncode, 0)
+        self.assertTrue(target.is_symlink())
+        target.unlink()
+        archive.write_bytes(b"broken")
+        self.assertNotEqual(self.execute(install).returncode, 0)
+        with ZipFile(archive, "w") as bundle:
+            bundle.writestr("wrong/bootstrap/README.md", "別構造")
+        self.assertNotEqual(self.execute(install).returncode, 0)
+        self.assertFalse(target.exists())
+        archive.unlink()
+        self.assertNotEqual(self.execute(install).returncode, 0)
+        self.assertFalse(target.exists())

@@ -31,8 +31,8 @@ usage = 'before_help "ファイルは変更しない"'
 run = ["dprint check", ".venv/bin/ruff format --check dev/checks"]
 
 [tasks.test]
-description = "検査の正常・違反ケースを試す"
-usage = 'before_help "一時ディレクトリの Git  を使用"'
+description = "検査の正常・違反ケースと README の ZIP 配置を試す"
+usage = 'before_help "一時ディレクトリの Git と合成 ZIP を使用"'
 run = ".venv/bin/python -m unittest discover -s dev/checks -v"
 
 [tasks.check]
