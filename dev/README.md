@@ -5,11 +5,13 @@
 ## 作業の入口
 
 - [保守手順](maintenance.md) と [レビュー手順](review-prompt.md)
+- [知識モデルと配布](design/knowledge-model.md)
 
 ## 設計判断
 
 - [0001 保守検査と原本の境界](adr/0001-maintenance-checks.md)
 - [0002 キットの CC0 と利用先のライセンスを分ける](adr/0002-license.md)
+- [0003 初期化の判断基準と手順を配布する](adr/0003-distribute-knowledge.md)
 
 ## 根拠と検証
 
