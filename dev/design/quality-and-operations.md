@@ -15,3 +15,9 @@ mise を自己説明的な操作 API にし、Git 標準 hook から呼び出す
 ## 運用・セキュリティ
 
 age + SOPS を Git 管理の第一選択にする理由は別の場所も必ずしも安全でないから。平文・秘密鍵を保存しない、開発と本番の鍵を分離。クラウド基盤に適合する secrets を利用してもよい。K8s etcd の暗号化や RBAC まで考慮。意図的な iframe/CORS/外部 API 例外は確認・ADR・テスト。厳格な設定をむやみに解除しない。
+
+## ローカル実験と docs
+
+本番の依存契約から軽い local を作る。[プロジェクト別の範囲と worktree 別のスロット](../adr/0010-local-resources.md) で競合を減らす。待受を持たない案件のポート確保は不要。mise のみ、Compose、k3d、Wrangler、AWS emulator 等は実際の再現要件によって選ぶ。AWS の代替環境は必要な API、配布条件、再現できる失敗例で都度選ぶ。ローカル OIDC は使い捨てやすい Dex を優先する。固定実験 user を複数用意すると AI がログイン・共有・越境を安全に実験できる。日常の Chrome には他サービスの認証情報があるため使用・権限要求を禁止する。Playwright の独立 browser を使う。固定 synthetic fixture を Git 管理し、test と demo のデータを区別。SQL/API/CLI/UI を適宜使い分ける。
+
+同じデモ環境でスクリーンショット・動画マニュアルを再現できる。軽量画像は Git、大容量は commit/release と結びついた外部保管と Git LFS を比較。docs を submodule に移す案は容量が問題になってから判断する。コミットごとの利用文書を維持する意図を失わない。

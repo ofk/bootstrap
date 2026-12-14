@@ -14,5 +14,10 @@
 ## 全プロジェクトの開発環境
 
 - [mise・hooks](development/tooling.md)
+- [ローカル環境](development/local.md)
 - [worktree と統合](development/worktrees.md)
 - [ポートと資源の分離](development/local-resources.md)
+
+## Web 検証・利用文書
+
+- [E2E・Fixture・マニュアル](development/e2e.md)

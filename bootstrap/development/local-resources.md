@@ -32,6 +32,6 @@
 
 プロジェクトとスロットの組を識別子にして、Compose の project name、コンテナ、volume、DB、Redis、queue と worker、Storage の bucket・prefix、必要なら Kubernetes namespace を分ける。明示名や外部 volume、共有接続先は個別に確認する。生成物・一時ファイルは作業ごとに分ける。migration・seed・reset を別作業へ向けない。
 
-同一ホストの Cookie はポートだけでは分離できない。認証の redirect URI と許可 Origin を照合し、専用ブラウザ の context と保存状態を分ける。必要ならホスト名や Cookie の適用範囲も分ける。
+同一ホストの Cookie はポートだけでは分離できない。認証の redirect URI と許可 Origin を照合し、[専用ブラウザ](e2e.md) の context と保存状態を分ける。必要ならホスト名や Cookie の適用範囲も分ける。
 
 並列起動、同一スロットの競合、再起動、片方だけの停止と再割り当てを試す。別作業のデータやログイン状態が見えず、ジョブを取り違えず、停止後も他方が動作することを確認する。
