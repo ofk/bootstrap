@@ -18,6 +18,10 @@
 - [worktree と統合](development/worktrees.md)
 - [ポートと資源の分離](development/local-resources.md)
 
+## Web サービスの選定
+
+- [プロファイル選定](profiles/selection.md)
+
 ## Web 検証・利用文書
 
 - [E2E・Fixture・マニュアル](development/e2e.md)

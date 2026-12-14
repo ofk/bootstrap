@@ -7,6 +7,7 @@
 - [保守手順](maintenance.md) と [レビュー手順](review-prompt.md)
 - [知識モデルと配布](design/knowledge-model.md)
 - [品質と開発運用](design/quality-and-operations.md)
+- [技術選定と製品設計](design/technology-and-product.md)
 
 ## 設計判断
 
@@ -21,6 +22,7 @@
 - [0009 プロジェクト構成ごとに整形と検査の担当を決める](adr/0009-project-tooling.md)
 - [0010 開発用ポートの割り当てと環境の分離](adr/0010-local-resources.md)
 - [0011 秘密情報と AI の実験環境を分離する](adr/0011-secrets-and-local-testing.md)
+- [0012 本番環境から逆算し Web では Go を第一候補にする](adr/0012-deployment-and-profiles.md)
 
 ## 根拠と検証
 
