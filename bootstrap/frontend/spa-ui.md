@@ -8,6 +8,10 @@ SSR なしの SPA。React Router の Framework Mode（`ssr: false`）を明示�
 
 shadcn/ui + Tailwind CSS。shadcn preset は Base UI / Nova / Neutral / Noto Sans / Tabler Icons / Small radius。指定・技術変更があれば更新できる好み。monorepo は packages/ui、その他は公式の標準配置。採用バージョンの CLI・registry で実際の preset を確認する。Base UI の指定と見た目の preset は別の指定になり得る。生成後の components.json、alias、CSS、フォントと日本語の fallback、アイコンを確認する。通知は [Base UI Toast](https://base-ui.com/react/components/toast) に集約する。
 
+## モーダル
+
+[Base UI Dialog](https://base-ui.com/react/components/dialog) にフォーカスとキーボード操作を任せる。単独のダイアログはその場で制御できる。複数のダイアログ、一覧の各行からの起動、確認結果を待つ処理には [overlay-kit](https://github.com/toss/overlay-kit) を第一候補とし、呼び出し、対象データ、開閉、結果の返却、破棄をまとめる。各画面にモーダルごとの useState と選択対象を増やさない。取消・Escape・画面遷移でも待機中の Promise を解決し、二重実行の防止、閉じるアニメーション後の破棄、入れ子のフォーカス復帰をテストする。必要になるまで依存を入れない。
+
 ## プロトタイプからカスタマイズまで
 
 1. プロトタイプでは画面配置と導線を優先する。shadcn/ui の取得ソースは生成コード扱いで手編集禁止。意味を変えない整形のみ許可する。lint 対象外（自作コードを混ぜない）、型検査・build は対象。更新は再取得・整形する。
@@ -21,4 +25,4 @@ shadcn/ui + Tailwind CSS。shadcn preset は Base UI / Nova / Neutral / Noto San
 - [React Router SPA Mode](https://reactrouter.com/how-to/spa)
 - [shadcn/ui](https://ui.shadcn.com/)
 
-詳細：UX、[API/Query](api-query.md)、Form/Table。
+詳細：[UX](ux.md)、[API/Query](api-query.md)、[Form/Table](forms-tables.md)。

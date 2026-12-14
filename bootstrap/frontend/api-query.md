@@ -6,13 +6,13 @@
 
 生成されたフックに依存せず、アプリが必要な options を組み合わせられること。フックも一緒に出力される場合は使わなくてよい。新規 SPA では次の利用例で生成器を比較する。比較用の API を製品に追加する必要はない。
 
-| 利用先               | 選定時に確かめること                                                                                                                            |
-| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
-| `useQuery`           | path・query 引数から型付きの key と取得関数を含む options を作れ、応答型が推論される                                                            |
-| `useSuspenseQueries` | 例として Workspace と件数の options を一つの `queries` 配列に渡す。片方の応答を待たずにもう片方も開始し、分割代入した各結果がそれぞれの型を保つ |
-| `useMutation`        | 生成した options に成功時のキャッシュ更新等を合成でき、入力・応答の型を保つ。HTTP 409 等は失敗として処理される                                  |
-| `useInfiniteQuery`   | 一覧の options に初回の値と次ページの判定を指定できる。初回の cursor 省略、次の cursor の送信、終端での停止を確認する                           |
-| TanStack Form        | 作成・更新リクエストの Zod schema を validator に渡せる。不正入力で送信せず、正常入力を mutation に渡せる                                       |
+| 利用先                           | 選定時に確かめること                                                                                                                            |
+| -------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| `useQuery`                       | path・query 引数から型付きの key と取得関数を含む options を作れ、応答型が推論される                                                            |
+| `useSuspenseQueries`             | 例として Workspace と件数の options を一つの `queries` 配列に渡す。片方の応答を待たずにもう片方も開始し、分割代入した各結果がそれぞれの型を保つ |
+| `useMutation`                    | 生成した options に成功時のキャッシュ更新等を合成でき、入力・応答の型を保つ。HTTP 409 等は失敗として処理される                                  |
+| `useInfiniteQuery`               | 一覧の options に初回の値と次ページの判定を指定できる。初回の cursor 省略、次の cursor の送信、終端での停止を確認する                           |
+| [TanStack Form](forms-tables.md) | 作成・更新リクエストの Zod schema を validator に渡せる。不正入力で送信せず、正常入力を mutation に渡せる                                       |
 
 同一コンポーネントで独立した取得を複数の `useSuspenseQuery` に分けると、最初の suspend で後続の開始が遅れる。[並行取得](https://tanstack.com/query/latest/docs/framework/react/guides/parallel-queries) には `useSuspenseQueries` を使う。先行する応答が必要な取得は依存関係を明示する。
 
@@ -45,7 +45,7 @@ HTTP client の interceptor 等で App-Version の送受信、認証、エラー
 
 - `QueryCache` と `MutationCache` の両方に共通のエラー処理を設ける。[API エラー](../contracts/http-api.md#エラー) の code・params を日本語に変換し、未知のエラーには安全な定型文を用意する。英語の detail を解析せず、[Base UI Toast](spa-ui.md) に通知を集約する。
 - DEFAULT は `queryMeta` と `mutationMeta` を `Register` に型登録し、通常のエラー通知を調整できるようにする。例として `errorToast` を省略すれば既定文、`false` なら抑制、文字列なら差し替え、関数なら `(error: unknown, defaultMessage: string)` を受け取り日本語の文または抑制を表す `null` を返す。共有する Query の通知方針はキーごとに揃える。
-- フォーム で項目に表示したエラーだけを抑制し、他の失敗まで隠さない。meta でキャッシュ更新、認証・認可や [バージョン互換性](../contracts/client-compatibility.md) の処理を無効にできないようにする。
+- [フォーム](forms-tables.md) で項目に表示したエラーだけを抑制し、他の失敗まで隠さない。meta でキャッシュ更新、認証・認可や [バージョン互換性](../contracts/client-compatibility.md) の処理を無効にできないようにする。
 - [認証必須の業務 API](../contracts/http-api.md#認証必須の業務-api) の 401 は HTTP client から [共通の認証処理](../capabilities/authentication.md#spa-の認証状態と画面遷移) に渡す。保存後の再取得でも失効処理を優先し、QueryCache・MutationCache で再び遷移したり通常の Toast を出したりしない。403 は権限不足として扱う。ログアウト・主体変更・権限変更時は古いデータを表示しない。
 
 ## 採用時の検証
