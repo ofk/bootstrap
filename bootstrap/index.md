@@ -25,6 +25,13 @@
 - [TS モノレポ](profiles/typescript-monorepo.md)
 - [Python SPA](profiles/python-spa.md)
 
+## デプロイ先
+
+- [選定・運用](deployment/selection.md)
+- [Kubernetes](deployment/kubernetes.md)
+- [AWS](deployment/aws.md)
+- [Cloudflare](deployment/cloudflare.md)
+
 ## Web/API/Worker
 
 - [HTTP API](contracts/http-api.md)

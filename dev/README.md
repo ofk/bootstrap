@@ -34,6 +34,7 @@
 - [0021 SPA のルートと UI 部品の管理方法を決める](adr/0021-spa-ui.md)
 - [0022 利用側の要件と厳格な型検査から OpenAPI 生成器を選ぶ](adr/0022-generated-clients.md)
 - [0023 業務操作ごとにキャッシュ更新と完了条件を定める](adr/0023-mutation-hooks.md)
+- [0024 閉域 Kubernetes の権限と復旧要件から PostgreSQL の配置を決める](adr/0024-kubernetes-postgresql.md)
 
 ## 根拠と検証
 

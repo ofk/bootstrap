@@ -6,6 +6,8 @@
 
 「脳に収まるコードの書き方」で触れられたデプロイファーストの発想を採用。本番の制約が DB、認証、Storage、ジョブ、ネットワーク、開発環境を左右する。指定なしでは閉域 Kubernetes を第一候補にするのは、実際に想定する環境に制約があるため。選択は固定しない。AWS は managed services、Cloudflare は ecosystem 内に閉じるのが合理的。共同編集などで状態を共有する場合は Durable Objects も候補。
 
+閉域 Kubernetes は [namespace の権限を前提に設計する](../adr/0024-kubernetes-postgresql.md)。マネージド PostgreSQL、基盤提供の DB、利用を委譲された CloudNativePG を順に検討する。停止を許容する自前構成は単一 StatefulSet と PVC、別の障害範囲へのバックアップが基本。Operator の新設は基盤の権限と運用体制次第。S3 権限がなければ直接 PV、認証は Dex/OAuth2 Proxy や Entra ID 等。
+
 Go+SPA は一つの binary に埋め込めて取り回しがよい。Go のフラットな api/web/worker/cli は TS の共有 packages を無理に作らないため。Go の自然な internal/module は許容。Yjs の利用や Cloudflare runtime では TS + Hono が合理的な場合がある。Python は固有のライブラリ等が必要な稀な場合だけ FastAPI。Rust は Wasm 等の選択肢、GUI はまだ経験に基づく固定方針がないので未定。CLI は AI の自動利用と人間の操作の両方に便利で、大きな Web サービスから自然に生まれる。Web と共通の公開 API を使う。
 
 ## 所有・認証・認可
