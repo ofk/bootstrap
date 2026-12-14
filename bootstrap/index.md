@@ -12,4 +12,5 @@
 
 ## 全プロジェクトの開発環境
 
+- [mise・hooks](development/tooling.md)
 - [worktree と統合](development/worktrees.md)

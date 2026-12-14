@@ -18,6 +18,7 @@
 - [0006 品質基準を維持して変更の影響範囲を検証する](adr/0006-quality-and-testing.md)
 - [0007 コミットごとの利用文書と大容量資産を管理する](adr/0007-documentation-and-assets.md)
 - [0008 作業ごとの worktree・ブランチ命名とマージの完了条件](adr/0008-worktree-integration.md)
+- [0009 プロジェクト構成ごとに整形と検査の担当を決める](adr/0009-project-tooling.md)
 
 ## 根拠と検証
 
