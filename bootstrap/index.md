@@ -49,6 +49,10 @@
 - [検索](capabilities/search.md)
 - [復元](deployment/backup-restore.md)
 
+## SPA
+
+- [React Router・UI](frontend/spa-ui.md)
+
 ## CLI（認証は連携時）
 
 - [CLI](workloads/cli.md)

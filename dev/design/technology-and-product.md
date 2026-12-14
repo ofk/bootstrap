@@ -33,3 +33,9 @@ PostgreSQL + River は DB 更新と job 登録を同一 transaction で行える
 S3 二段階 upload は転送と業務 API を分ける。一時 bucket 24h lifecycle、key を渡し永続 copy、client の Content-Type を信頼しない。通常は署名付き PUT、受信時のサイズ制限には署名付き POST、大容量には転送とコピーの両方で multipart を検討する。signed PUT の再利用/上書き、検証後の置換、削除時の旧 object、孤児を扱う必要がある。PV では外部 S3 互換 server を自作せず必要な契約のみ実装する案。削除は soft delete に逃げず最終物理削除。User/Workspace も対象。ただし監査や backup の保持とは整合が必要。
 
 [検索基盤](../adr/0020-search.md) は用途で選ぶ。一覧やフィルタは PostgreSQL、部分一致の性能改善は pg_trgm、本格的な日本語検索は OpenSearch を優先する。外部 DB 拡張はメジャー更新や復元にも影響するため、利用可能性と明確な利点を確認してから選ぶ。正本から再構築できる projection と job、共有 index の越境を防ぐ。課金は Stripe、通知は未定、国際化は Web/GUI の必要時だけ。CLI は英語。Import/export は将来の job + storage pattern、SBOM/署名は未定。
+
+## SPA の UX と技術選択
+
+[React Router Framework Mode](../adr/0021-spa-ui.md)（ssr: false）を好みとして維持。レイアウト変更がファイル名や URL に波及しないよう、routes.ts の明示定義を優先する。shadcn preset は個人的な好み（Base UI / Nova / Neutral / Noto Sans / Tabler Icons / Small radius）で変更可能。プロトタイプでは配置を優先し取得ソースを手編集しない。画面が固まれば部品単位で自作管理への移行を検討できる。独自デザインより既存 layout。SmartHR の文言、Refactoring UI の border を使いすぎない思想の URL を利用先にも残す。TanStack Query/Form/Table は対応する用途で第一候補。Base UI の Dialog と Toast を使い、複数モーダルの状態、呼び出し、結果は overlay-kit にまとめる。
+
+VERSION は製品ごとに一つ。未リリースは1.0.0固定。捨てられる試験データのための互換性維持は不要だが、保持対象を無断で破棄しない。SPA のリロードお願いを減らすのが主目的。互換な差異なら次の遷移で full navigation、非互換なら dialog。CLI は notice/失敗。SemVer だけでは実際の wire 互換性を保証できないのでリリース時の契約が必要。App-Version request/response 共通化、HMR と自動 build ID、ローリングデプロイ等は提案した補完事項。
