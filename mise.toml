@@ -1,0 +1,33 @@
+min_version = "2026.12.5"
+
+[tools]
+dprint = "0.57.0"
+
+[tasks.versions]
+description = "mise 本体の固定版を照合し、ツールの導入状況を表示する"
+usage = 'before_help "mise 本体は 2026.12.5 を用意する"'
+run = '''
+test "$(mise --version | cut -d ' ' -f1)" = 2026.12.5 || { echo 'mise 2026.12.5 が必要です' >&2; exit 1; }
+mise ls --current --local
+'''
+
+[tasks.setup]
+description = "文書の検査環境を復元する"
+usage = 'before_help "初回または依存更新時に実行。プラグイン取得には通信が必要"'
+depends = ["versions"]
+run = ["dprint output-file-paths >/dev/null"]
+
+[tasks.fmt]
+description = "原本を除く Markdown・JSON を整形する"
+usage = 'before_help "作業ツリーを書き換える。stage はしない"'
+run = ["dprint fmt"]
+
+[tasks."fmt:check"]
+description = "原本を除く文書と検査用 Python の書式を確認する"
+usage = 'before_help "ファイルは変更しない"'
+run = ["dprint check"]
+
+[tasks.check]
+description = "文書全体の書式とツールの版を検証する"
+usage = 'before_help "Markdown と JSON が対象"'
+depends = ["versions", "fmt:check"]

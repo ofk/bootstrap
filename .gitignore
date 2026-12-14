@@ -1,0 +1,9 @@
+# Local secrets and transient artifacts
+.env.local
+.env.*.local
+.mise.local.toml
+.bootstrap/
+.DS_Store
+.venv/
+__pycache__/
+.ruff_cache/

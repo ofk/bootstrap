@@ -1,0 +1,16 @@
+{
+  "incremental": false,
+  "includes": ["**/*.md", "**/*.json"],
+  "excludes": [
+    ".venv",
+    "dev/research/sources/AGENTS.original.md",
+    "bootstrap/languages/typescript/references/oxc/README.md",
+    "bootstrap/languages/typescript/references/oxc/.oxlintrc.json",
+    "bootstrap/languages/typescript/references/oxc/.oxfmtrc.json"
+  ],
+  "markdown": { "textWrap": "maintain" },
+  "plugins": [
+    "https://plugins.dprint.dev/json-0.28.3.wasm",
+    "https://plugins.dprint.dev/markdown-0.31.1.wasm"
+  ]
+}
