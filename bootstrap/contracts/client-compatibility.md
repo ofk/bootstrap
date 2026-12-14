@@ -6,4 +6,4 @@
 
 SemVer は判定の第一候補だが実際の wire compatibility は version だけでは保証できない。Major 非互換、Minor/Patch 互換を運用するか、サポート範囲を別の互換ポリシーとして定義する。/api/v1 の互換性とリリース後の運用を ADR。ローリングデプロイ、rollback、古い server、新しい client、欠落・不正 header、多数同時リクエスト、未保存フォーム、reload loop、build assets の混在をテスト。未リリース同 version の差異が必要なら自動 build ID（Git SHA 等）、手動 version を増やさない。
 
-React Router の link（reloadDocument 等）とプログラム遷移の共通機構に集約する。index.html は再検証、hash 付き assets は長期 cache を検討。旧 asset が展開途中に消えない運用も考慮。リクエスト interceptor、Query/MutationCache、認証切れの共通処理と競合させない。
+React Router の link（reloadDocument 等）とプログラム遷移の共通機構に集約する。index.html は再検証、hash 付き assets は長期 cache を検討。旧 asset が展開途中に消えない運用も考慮。HTTP client、QueryCache、MutationCache から独立に遷移させない。表示が競合したときの優先順位は [明示的ログアウト、セッション失効](../capabilities/authentication.md#spa-の認証状態と画面遷移)、非互換版の更新要求、通常画面の順を原則とする。認証処理後も互換性を確認し、非互換のまま業務操作を再開しない。

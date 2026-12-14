@@ -6,6 +6,14 @@
 - [429](https://www.rfc-editor.org/rfc/rfc6585.html#section-4) は一定時間内のリクエスト過多。[Retry-After](https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3) は HTTP-date または秒数。処理がタイムアウトしたことだけで 429 にしない。
 - IETF で [Idempotency-Key -09](https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/09/) と [RateLimit -12](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/12/) はいずれも Active Internet-Draft。前者は Structured Fields の String、後者は RateLimit-Policy、RateLimit 等。製品採用時に RFC 化・失効・版、値の構文、再試行条件と既存 API の差を再確認する。
 
+## 業務 API の 401 とログアウト
+
+[RFC 9110 第15.5.2〜15.5.4節](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.2) の 401 は対象リソースに有効な認証情報がなく、処理が適用されなかったことを表す。応答には適用可能な WWW-Authenticate が必要。権限不足の 403 と存在を隠す 404 を区別する。ログイン後の 401 をセッション失効と判定できるのは [自前の認証必須 API で決めた契約](../adr/0016-session-transitions.md) による。下記の proxy 単体の実験では、この契約への適合まで確認していない。
+
+[OWASP のセッション管理](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html) に従い、明示的ログアウトではサーバー側でも失効させる。[OIDC RP-Initiated Logout](https://openid.net/specs/openid-connect-rpinitiated-1_0.html) による IdP へのログアウト要求は別に判断する。[Location.replace](https://developer.mozilla.org/en-US/docs/Web/API/Location/replace) が置き換えるのは現在の履歴項目だけで、[戻る操作でのページ復元](https://developer.mozilla.org/en-US/docs/Web/API/Window/pageshow_event) や別タブの状態も確認する。[復帰先の検証](https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html) は遷移の直前にも行う。
+
+今回は仕様照合まで。認証方式・proxy・セッション保存先・SPA の通信や更新方式が変わったら、[隔離した E2E](../../bootstrap/development/e2e.md) で同時 401、ログアウトの失敗、失効済みセッションの拒否、別主体への切り替え、履歴復元と遅延応答を再検証する。
+
 ## 認証と秘密
 
 [OIDC Core](https://openid.net/specs/openid-connect-core-1_0.html)、[ネイティブアプリ](https://www.rfc-editor.org/rfc/rfc8252)、[Device Grant](https://www.rfc-editor.org/rfc/rfc8628)、[OAuth Security BCP](https://www.rfc-editor.org/rfc/rfc9700.html) を基準に、ユーザー認証と API の受信先を区別する。[Dex の cross-client trust](https://dexidp.io/docs/configuration/custom-scopes-claims-clients/) は ID token の audience に関するもの。

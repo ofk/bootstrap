@@ -14,6 +14,8 @@ Workspace を Web の必須土台にする理由は、データ帰属と認可�
 
 Role と Capability を分け、UI の role 分岐をなくす。固定 Role の具体的 matrix（Owner/Admin/Member/Viewer）は実例で、すべての製品に同じものを強制しない。server による認可が正。最後の owner と付与権限の不変条件は安全上必要。RLS の推奨 は分離対象と DB の公開範囲に依存する。単一主体では優先度が低く、企業間で共有するテーブルでは強く推奨し、クライアントがテーブルを直接操作する構成では原則採用する。Feature flags は UI へ effective capabilities として統合できるが、認可・契約・機能 availability・quota は内部責務を分ける。
 
+[業務 API の 401](../adr/0016-session-transitions.md) は自前の認証必須操作で再認証が必要なことを表す。ログイン済みの SPA ではこの契約を使い、HTTP client から共通の認証処理へ失効を一度だけ伝える。明示的ログアウトではサーバー側の失効後にページ全体を遷移させる。入力中の失効では root が業務画面を隠し、利用者に理由と未保存の影響を伝えてから再ログインに進む。認証に関する遷移をバージョン更新より優先する。
+
 Service Account は継続的な AI/CLI 利用を見越して標準化する。Credential を分け最大2有効キーで rotation、有効期限・resource scope・失効。人間の CLI 認証は正規 IdP の OAuth を経由、Proxy の refresh token を払い出さない。ブラウザ有りは PKCE、headless は device flow を採用時に検証。単体 CLI にまで Web の Service Account を持ち込まない。
 
 ## データと API

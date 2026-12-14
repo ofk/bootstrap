@@ -40,7 +40,15 @@ POST /api/v1/workspaces/{workspaceId}/projects/{projectId}/delete
 }
 ```
 
-`type` に独自 URI を使う場合は意味と安定性を定義。UI は code/params から日本語を表示、CLI は英語。401/403/404 の境界は認証・認可と存在漏えいの方針に合わせる。validation の項目別エラーは機械可読にする。
+`type` に独自 URI を使う場合は意味と安定性を定義。UI は code/params から日本語を表示、CLI は英語。validation の項目別エラーは機械可読にする。
+
+## 認証必須の業務 API
+
+自前の認証必須の業務 API では次を共通契約とする（MUST）。[HTTP の認証エラー](https://www.rfc-editor.org/rfc/rfc9110.html#section-15.5.2) に沿って、SPA がステータスだけで [再認証の要否](../capabilities/authentication.md#spa-の認証状態と画面遷移) を判断できるようにする。
+
+- **401** は呼び出し元の認証情報がない、期限切れ、失効または無効で、認証が必要な場合に限る。業務処理を適用せず、対象の認証方式に適合する `WWW-Authenticate` チャレンジを返す。
+- **403** は認証済みの権限不足。Workspace への参加取消もセッション全体の失効と混同しない。存在を秘匿する方針なら **404** を使う。
+- 連携先の 401 を利用者にそのまま返さない。認証基盤の障害で有効性を確認できないときは処理を拒否し、適切な 5xx を返す。ログイン、ログアウト等の認証操作と外部 API の応答は各契約で扱う。
 
 ## OpenAPI
 
