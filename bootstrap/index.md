@@ -33,11 +33,15 @@
 
 ## Web の土台
 
+- [認証](capabilities/authentication.md)
 - [Workspace・認可](capabilities/workspace.md)
+- [Service Account](capabilities/service-accounts.md)
 
 ## CLI（認証は連携時）
 
 - [CLI](workloads/cli.md)
+- [認証](capabilities/authentication.md)
+- [Service Account](capabilities/service-accounts.md)
 
 ## GUI・その他
 

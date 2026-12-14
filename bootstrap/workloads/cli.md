@@ -15,6 +15,6 @@ myapp projects list --workspace 3DKmNXtCs4Vu9R
 myapp operations wait 4Vc6Kvq2fbxW9T
 ```
 
-認証は 正規 OAuth/OIDC、無人利用は Service Account。OS keyring 等の安全な credential 保管。バージョン不一致は [互換性](../contracts/client-compatibility.md)（互換なら stderr notice、非互換なら非ゼロ終了）。CLI 自身が workspace/resource scope を指定し server が検証する。
+認証は [正規 OAuth/OIDC](../capabilities/authentication.md)、無人利用は [Service Account](../capabilities/service-accounts.md)。OS keyring 等の安全な credential 保管。バージョン不一致は [互換性](../contracts/client-compatibility.md)（互換なら stderr notice、非互換なら非ゼロ終了）。CLI 自身が workspace/resource scope を指定し server が検証する。
 
 Test は command 入出力・exit code・stdout/stderr 分離・JSON 契約・認証/認可・offline failure・noninteractive・非同期完了。API 生成の同期も検証。CLI の help は実行可能な定義を正とし docs/cli.md と整合させる。
