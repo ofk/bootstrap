@@ -16,7 +16,7 @@ mise を自己説明的な操作 API にし、Git 標準 hook から呼び出す
 
 監査は初期から安全な設計で実施したいという要件。RFC 9457 相当の唯一の汎用監査形式は想定せず、ECS を参考にした最小イベント、OTel 相関、PostgreSQL 追記専用を第一案にした。重要更新と同一 transaction、拒否等は別経路、未分類 operation のテストを組み合わせる。独立 Object Lock 等は DB 管理者に対する改ざん耐性が必要な場合。完全 ECS 準拠を保証しない。クラウド監査は業務監査の代替でない。物理削除と監査保持を両立するため個人情報を最小化する。
 
-Hard Limit が最優先。Rate Limit、Quota、Concurrency、workspace allocation、Owner 内部制限を別概念として設計する。LLM の token・cost 等に備える。数値は製品ごとに決める。429/Retry-After と RFC 9457、IETF 仕様は採用時調査。バックアップは設定だけでなく実演習と運用マニュアルを初期に行う。Health/Graceful Shutdown/Timeout/Idempotency は標準的手法を採用するが stream や本番に合わせる。
+Hard Limit が最優先。Rate Limit、Quota、Concurrency、workspace allocation、Owner 内部制限を別概念として設計する。LLM の token・cost 等に備える。数値は製品ごとに決める。429/Retry-After と RFC 9457、IETF 仕様は採用時調査。バックアップは設定だけでなく実演習と運用マニュアルを初期に行う。[サービスの撤収](../adr/0025-decommissioning.md) も初回デプロイから管理し、一時環境での演習と本番削除の承認を分ける。Health/Graceful Shutdown/Timeout/Idempotency は標準的手法を採用するが stream や本番に合わせる。
 
 age + SOPS を Git 管理の第一選択にする理由は別の場所も必ずしも安全でないから。平文・秘密鍵を保存しない、開発と本番の鍵を分離。クラウド基盤に適合する secrets を利用してもよい。K8s etcd の暗号化や RBAC まで考慮。意図的な iframe/CORS/外部 API 例外は確認・ADR・テスト。厳格な設定をむやみに解除しない。
 

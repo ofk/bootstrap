@@ -18,6 +18,10 @@ GitHub の [Issue 連携](https://docs.github.com/en/issues/tracking-your-work-w
 
 [mise の設定優先順位](https://mise.jdx.dev/configuration/environments.html)、[Compose の project name](https://docs.docker.com/compose/how-tos/project-name/)、[Cookie のポート間共有](https://www.rfc-editor.org/rfc/rfc6265.html#section-8.5) を確認した。端末、同時実行数、依存サービス、認証構成を変更したら予約範囲と分離を見直す。実際の同時起動・割り当て競合・停止は利用先で検証する。
 
+## サービス撤収
+
+[AWS の撤収プロセス](https://docs.aws.amazon.com/wellarchitected/2024-06-27/framework/cost_decomissioning_resources_implement_process.html) と [Kubernetes の PV 回収](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#reclaiming) を参照。PVC の削除だけで実体の消去・保持を判断しない。共有 DB・専有資源・保持中の監査記録を含むケースで、対象の識別から残存確認までを机上確認した。実環境へのデプロイ・削除は未実施。初回デプロイ、所有者・ストレージ設定・外部契約の変更時に実際の計画と照合する。
+
 ## Kubernetes と PostgreSQL の運用権限
 
 [CloudNativePG](https://github.com/cloudnative-pg/cloudnative-pg) は Apache License 2.0 の [CNCF プロジェクト](https://www.cncf.io/projects/cloudnativepg/)。[PostgreSQL 本体のライセンス](https://www.postgresql.org/about/licence/) とは別に確認する。[接続には PostgreSQL を使う](https://cloudnative-pg.io/docs/1.31/architecture/) ためアプリの移行負担は小さい。CRD、フェイルオーバー、[バックアップ](https://cloudnative-pg.io/docs/1.31/backup/) と復元の手順は移行先への移植が必要。標準の移行手段で取り出せるか、権限や拡張も含めて確認する。

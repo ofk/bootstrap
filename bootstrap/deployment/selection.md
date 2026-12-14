@@ -10,4 +10,4 @@
 
 本番では health・readiness・graceful shutdown・timeout・resource limits・監査・構造化ログ・永続データの復元を考慮する。具体の manifest、IaC 等は必要な範囲のみ。GitHub CI は指示があるまで作らない。実デプロイの権限は commit と分離する。deploy task は対象、必要 credential、事前検証、rollback、停止影響を明示する。
 
-ソースからのセットアップが製品利用なら docs/deployment.md、開発チームのリリース運用なら dev/deployment.md。必要に応じ dev/operations/ に backup/restore、secret、incident、health 等。実際に動作確認したことと未検証を区別する。ローカルは [契約の再現](../development/local.md)。
+ソースからのセットアップが製品利用なら docs/deployment.md、開発チームのリリース運用なら dev/deployment.md。必要に応じ dev/operations/ に backup/restore、secret、incident、health 等。初回デプロイまでに [サービス撤収](decommissioning.md) の手順を整え、専有・共有資源、保持期限、停止・削除の順序を確認する。実際に動作確認したことと未検証を区別する。ローカルは [契約の再現](../development/local.md)。

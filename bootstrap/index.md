@@ -28,6 +28,7 @@
 ## デプロイ先
 
 - [選定・運用](deployment/selection.md)
+- [サービス撤収](deployment/decommissioning.md)
 - [Kubernetes](deployment/kubernetes.md)
 - [AWS](deployment/aws.md)
 - [Cloudflare](deployment/cloudflare.md)
