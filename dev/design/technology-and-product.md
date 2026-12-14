@@ -40,4 +40,6 @@ S3 二段階 upload は転送と業務 API を分ける。一時 bucket 24h life
 
 [利用側の要件](../adr/0022-generated-clients.md) で生成器を選ぶ。型付き Query Key と通常取得・更新・無限取得の options、複数の異なる結果型を保つ Suspense の並行取得、TanStack Form の入力に使える Zod schema を同じ OpenAPI から得る。[実測結果](../research/typescript.md) から Kubb を第一候補とし、生成物も含めて型検査を行う。バックエンド・Web の型を直接共有しない。生成 schema ですべての業務 validation が共有できるわけではない。
 
+[業務 hook](../adr/0023-mutation-hooks.md) は複数の画面から同じ更新を呼んだときの整合性を担う。読む側は生成 options を直接組み合わせ、書く側は操作ごとに更新対象と完了条件を決める。認証と version 判定は HTTP client に集約する。QueryCache と MutationCache で API の code/params を日本語の通知に変換し、画面に合わせた変更や抑制を型付き meta で受け付ける。
+
 VERSION は製品ごとに一つ。未リリースは1.0.0固定。捨てられる試験データのための互換性維持は不要だが、保持対象を無断で破棄しない。SPA のリロードお願いを減らすのが主目的。互換な差異なら次の遷移で full navigation、非互換なら dialog。CLI は notice/失敗。SemVer だけでは実際の wire 互換性を保証できないのでリリース時の契約が必要。App-Version request/response 共通化、HMR と自動 build ID、ローリングデプロイ等は提案した補完事項。

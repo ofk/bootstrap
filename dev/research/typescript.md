@@ -33,6 +33,21 @@ Node 24.24.0、npm の公開タグを確認し、一時ディレクトリで比�
 - Orval は tsconfig を指定し、Zod の `exactOptional: true` と fetch の `forceSuccessResponse: true` を使用。エラー応答が成功値にならないことを確認する。
 - 生成器・plugin・コンパイラ・利用ライブラリの更新時に同じ入出力で比較する。フックの副生成や補助関数の要否は版に依存する。
 
+## 更新後の再取得と通知
+
+[更新後の無効化](https://tanstack.com/query/latest/docs/framework/react/guides/invalidations-from-mutations) と [QueryClient](https://tanstack.com/query/latest/docs/framework/react/reference/classes/QueryClient) の挙動を `@tanstack/query-core` 5.108.7 で確認した。QueryObserver と MutationObserver を使い、再試行を止め、更新成功後の取得を手動で解決・拒否した。以下の `throwOnError` は `invalidateQueries` の第2引数。
+
+| hook の onSuccess に相当する処理          | 再取得中 | 再取得後の mutation | エラーを受けた Cache |
+| ----------------------------------------- | -------- | ------------------- | -------------------- |
+| 無効化の Promise を返さず、取得成功       | success  | success             | なし                 |
+| Promise を返し、取得成功                  | pending  | success             | なし                 |
+| Promise を返し、取得失敗（既定）          | pending  | success             | Query                |
+| `throwOnError: true` で拒否をそのまま返す | pending  | error               | Query と Mutation    |
+
+同一 Workspace・対象のページ違いを含む模擬キーを部分一致で無効化した。購読中のページは再取得され、非購読のページは旧値を保持したまま無効になり、別 Workspace は影響を受けなかった。[連続実行](https://tanstack.com/query/latest/docs/framework/react/guides/mutations#consecutive-mutations) 2回では observer 設定の onSuccess は2回、各 mutate に渡したものは最後の1回だけ実行された。
+
+[応答での直接更新](https://tanstack.com/query/latest/docs/framework/react/guides/updates-from-mutation-responses) と [meta の型登録](https://tanstack.com/query/latest/docs/framework/react/typescript#registering-global-meta) は公式仕様を確認した。errorToast の値と意味はキットの例。Query・生成器・API・通知方法の変更時は実際の生成キー、React の画面離脱、再取得の成否、項目エラーと Toast の重複を利用先で再検証する。
+
 ## 原本と適用範囲
 
 - [Oxlint](https://oxc.rs/docs/guide/usage/linter/config-file-reference) 1.97.0、[型解析](https://oxc.rs/docs/guide/usage/linter/type-aware) oxlint-tsgolint 7.0.2009、[Oxfmt](https://oxc.rs/docs/guide/usage/formatter/config-file-reference) 0.82.0。原本 JSON 2点をインストール版の schema に照合。原本相当の paths、stylesheet と tsconfig を用意。自作の正常例、route の default、生成パス除外で lint・整形・再検査・tsc に成功。通常ファイルの default、void Promise、unsafe assignment/return/member access、未使用の抑制を検出。console.log の警告単独で終了値1。同じ Oxfmt と原本設定の一時コピーで Markdown のリストと JSON 配列を整形し、2件とも再検査に成功。別 backend の tsrs は未実測。更新時は backend 選択、カテゴリ、個別 rule と override の範囲を再確認。
